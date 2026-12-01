@@ -14,3 +14,9 @@ Reglas que no se negocian:
 - Nunca guardar tokens ni claves en este repositorio: van en los secretos de GitHub.
 
 Producción de un caso: `motor/build_board.py` (tablero) → `motor/render.py` (Reel) → `motor/carousel.py` (carrusel). La voz (Piper `es_AR-daniela-high`) se descarga aparte y no se sube.
+
+## Conexión con Instagram (verificada el 1/12/2026)
+- Host de la API: `graph.facebook.com` (token de usuario del sistema, sin vencimiento). `graph.instagram.com` NO acepta este token.
+- ID de la cuenta @segunquiencuente: `17841479937209687`.
+- Token en el secreto de GitHub `INSTAGRAM_ACCESS_TOKEN`. Permisos: instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_insights, pages_read_engagement, pages_show_list.
+- App de Meta: "SQC Publicador" (ID 2043104496378050), portfolio "Segun Quien Cuente", usuario del sistema "SQC Publicador Bot".
