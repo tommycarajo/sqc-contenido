@@ -1,0 +1,27 @@
+name: Verificar conexión con Instagram
+
+# Solo lectura: confirma que el token guardado en los secretos funciona.
+# No publica nada ni muestra el token.
+on:
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar la cuenta
+        env:
+          TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: "17841479937209687"
+        run: |
+          if [ -z "$TOKEN" ]; then echo "Falta el secreto INSTAGRAM_ACCESS_TOKEN"; exit 1; fi
+          ok=0
+          for host in graph.instagram.com graph.facebook.com; do
+            echo "Probando $host ..."
+            resp=$(curl -s -G "https://$host/v24.0/$IG_ID" \
+              --data-urlencode "fields=id,username,followers_count,media_count" \
+              --data-urlencode "access_token=$TOKEN")
+            echo "$resp" | python3 -c "import json,sys; d=json.load(sys.stdin); print({k:v for k,v in d.items() if k!='access_token'})"
+            if echo "$resp" | grep -q '"username"'; then echo "OK con $host"; echo "$host" > host.txt; ok=1; break; fi
+          done
+          [ "$ok" = 1 ] || exit 1
