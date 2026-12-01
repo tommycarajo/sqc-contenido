@@ -1,0 +1,8 @@
+voices/
+*.onnx
+*.onnx.json
+__pycache__/
+*.wav
+board.jpg
+layout.json
+still_*.jpg
