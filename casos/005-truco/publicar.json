@@ -1,0 +1,17 @@
+{
+  "formato": "CAROUSEL",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-06T12:30:00-03:00",
+  "aprobado": false,
+  "publicado": false,
+  "imagenes": [
+    "salida/carrusel_1.jpg",
+    "salida/carrusel_2.jpg",
+    "salida/carrusel_3.jpg",
+    "salida/carrusel_4.jpg",
+    "salida/carrusel_5.jpg",
+    "salida/carrusel_6.jpg",
+    "salida/carrusel_7.jpg",
+    "salida/carrusel_8.jpg"
+  ]
+}

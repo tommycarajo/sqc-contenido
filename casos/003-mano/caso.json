@@ -1,0 +1,13 @@
+{"numero": 3, "veredicto": "CONFIRMADO", "voz": "carlos", "salida": "salida/reel.mp4",
+ "musica": "/home/claude/sqc-contenido/musica/opera-of-masks-and-oaths_djovan.mp3",
+ "carpeta": {"titulo": "¿MANEJÁBAMOS POR LA IZQUIERDA?", "sub": "10 de junio de 1945 · 6 de la mañana"},
+ "foto1": {"img": "imagenes/corrientes1936.jpg", "pie": "Av. Corrientes, 1936", "ancho": 1400},
+ "nota": {"titulo": "NOTA", "lineas": ["Domingo 10/6/1945,", "6 de la mañana:", "fin de la mano inglesa."]},
+ "foto2": {"img": "imagenes/agente1931.jpg", "pie": "Agente de tránsito, 1931", "ancho": 900},
+ "ficha2": {"titulo": "ANTES", "lineas": ["1872: por la derecha.", "1889: por la izquierda.", "1945: otra vez", "por la derecha."]},
+ "ficha3": {"titulo": "HOY", "lineas": ["Trenes y subtes,", "por la izquierda."]},
+ "postit": "¡280\nseñales!",
+ "sellos": [{"texto": "1945", "linea": 2, "frase": 1, "donde": "painting", "dx": 420, "dy": 420, "tam": 150, "ang": -8},
+            {"texto": "3 CAMBIOS", "linea": 4, "frase": 2, "donde": "chron", "dx": 0, "dy": 330, "tam": 110, "ang": 4},
+            {"texto": "NUNCA CAMBIARON", "linea": 5, "frase": 1, "donde": "kdka", "dx": 0, "dy": 230, "tam": 100, "ang": -4}],
+ "mostrar": [["el domingo diez de junio de mil novecientos cuarenta y cinco", "el domingo 10 de junio de 1945"], ["mil ochocientos setenta y dos", "1872"], ["mil ochocientos ochenta y nueve", "1889"], ["diez de junio", "10 de junio"], ["seis de la mañana", "6 de la mañana"], ["Caso tres", "Caso 3"]]}

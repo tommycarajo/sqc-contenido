@@ -59,6 +59,19 @@ def publicar_historia(carpeta, cfg):
     pub = call("POST", f"{API}/{IG}/media_publish", {"creation_id": c["id"]})
     return pub["id"], None
 
+def publicar_carrusel(carpeta, cfg):
+    repo = os.environ.get("GITHUB_REPOSITORY", "tommycarajo/sqc-contenido")
+    texto = open(os.path.join(carpeta, cfg["texto"]), encoding="utf-8").read().strip()
+    hijos = []
+    for img in cfg["imagenes"]:
+        url = f"https://raw.githubusercontent.com/{repo}/main/{carpeta}/{img}"
+        h = call("POST", f"{API}/{IG}/media", {"image_url": url, "is_carousel_item": "true"}); esperar(h["id"]); hijos.append(h["id"])
+    c = call("POST", f"{API}/{IG}/media", {"media_type": "CAROUSEL", "children": ",".join(hijos), "caption": texto})
+    esperar(c["id"])
+    pub = call("POST", f"{API}/{IG}/media_publish", {"creation_id": c["id"]})
+    info = call("GET", f"{API}/{pub['id']}", {"fields": "permalink"})
+    return pub["id"], info.get("permalink")
+
 ahora = datetime.datetime.now(datetime.timezone.utc)
 hechos = 0
 for f in sorted(glob.glob("casos/**/publicar.json", recursive=True)):
@@ -72,6 +85,7 @@ for f in sorted(glob.glob("casos/**/publicar.json", recursive=True)):
     print("publicando", nombre, cfg["formato"])
     if cfg["formato"] == "REELS": mid, link = publicar_reel(carpeta, cfg)
     elif cfg["formato"] == "STORIES": mid, link = publicar_historia(carpeta, cfg)
+    elif cfg["formato"] == "CAROUSEL": mid, link = publicar_carrusel(carpeta, cfg)
     else: print("formato no soportado todavía:", cfg["formato"]); continue
     cfg.update(publicado=True, media_id=mid, permalink=link, publicado_en=ahora.isoformat())
     json.dump(cfg, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

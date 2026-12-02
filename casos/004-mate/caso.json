@@ -1,0 +1,12 @@
+{"numero": 4, "veredicto": "CONFIRMADO", "voz": "melanie", "salida": "salida/reel.mp4",
+ "musica": "/home/claude/sqc-contenido/musica/opera-of-masks-and-oaths_djovan.mp3",
+ "carpeta": {"titulo": "¿EL MATE ESTUVO PROHIBIDO?", "sub": "Buenos Aires · 20 de mayo de 1616"},
+ "foto1": {"img": "imagenes/mate1860.jpg", "pie": "Tomando mate, c. 1860", "ancho": 1400},
+ "nota": {"titulo": "BANDO", "lineas": ["20 de mayo de 1616.", "Firma: Hernandarias.", "Contra la yerba."]},
+ "ficha_extra": {"titulo": "1610", "lineas": ["Marín de Negrón:", "«vicio abominable", "y sucio»."]},
+ "ficha2": {"titulo": "CASTIGO", "lineas": ["Yerba encontrada:", "quemada en la plaza.", "Comercio: multas."]},
+ "ficha3": {"titulo": "¿DE QUIÉN?", "lineas": ["¿Orden del rey", "Felipe III o idea", "de Hernandarias?"]},
+ "postit": "¡sin\nmate!",
+ "sellos": [{"texto": "PROHIBIDO", "linea": 2, "frase": 1, "donde": "painting", "dx": 300, "dy": 380, "tam": 140, "ang": -8},
+            {"texto": "¿REY O GOBERNADOR?", "linea": 5, "frase": 1, "donde": "kdka", "dx": 0, "dy": 230, "tam": 80, "ang": -4}],
+ "mostrar": [["El veinte de mayo de mil seiscientos dieciséis", "El 20 de mayo de 1616"], ["Felipe Tercero", "Felipe III"], ["Caso cuatro", "Caso 4"]]}
