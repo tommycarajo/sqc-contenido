@@ -1,0 +1,62 @@
+"""Publica en Instagram los casos aprobados cuya hora ya llegó.
+Lee casos/*/publicar.json. Usa graph.facebook.com y la subida reanudable (no necesita alojar el video)."""
+import json, os, sys, time, glob, urllib.request, urllib.parse, datetime
+
+API = "https://graph.facebook.com/v24.0"
+TOKEN = os.environ["TOKEN"]; IG = os.environ["IG_ID"]
+FORZAR = os.environ.get("FORZAR_CASO", "").strip()
+
+def call(method, url, data=None, headers=None, body=None):
+    if data is not None:
+        data = dict(data, access_token=TOKEN)
+        if method == "GET":
+            url += "?" + urllib.parse.urlencode(data); payload = None
+        else:
+            payload = urllib.parse.urlencode(data).encode()
+    else:
+        payload = body
+    req = urllib.request.Request(url, data=payload, method=method, headers=headers or {})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=300))
+    except urllib.error.HTTPError as e:
+        print("ERROR", e.code, e.read().decode()[:800]); raise
+
+def publicar_reel(carpeta, cfg):
+    texto = open(os.path.join(carpeta, cfg["texto"]), encoding="utf-8").read().strip()
+    video = os.path.join(carpeta, cfg["video"]); size = os.path.getsize(video)
+    c = call("POST", f"{API}/{IG}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": texto,
+             "share_to_feed": "true", "thumb_offset": str(cfg.get("thumb_offset_ms", 0))})
+    cid = c["id"]; print("contenedor", cid)
+    up = call("POST", f"https://rupload.facebook.com/ig-api-upload/v24.0/{cid}",
+              headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size)},
+              body=open(video, "rb").read())
+    print("subida", up)
+    for _ in range(60):
+        st = call("GET", f"{API}/{cid}", {"fields": "status_code,status"})
+        print("estado", st.get("status_code"), st.get("status", ""))
+        if st.get("status_code") == "FINISHED": break
+        if st.get("status_code") in ("ERROR", "EXPIRED"): sys.exit("falló el procesamiento")
+        time.sleep(10)
+    else:
+        sys.exit("tardó demasiado")
+    pub = call("POST", f"{API}/{IG}/media_publish", {"creation_id": cid})
+    info = call("GET", f"{API}/{pub['id']}", {"fields": "permalink,timestamp"})
+    return pub["id"], info.get("permalink")
+
+ahora = datetime.datetime.now(datetime.timezone.utc)
+hechos = 0
+for f in sorted(glob.glob("casos/*/publicar.json")):
+    carpeta = os.path.dirname(f); cfg = json.load(open(f, encoding="utf-8"))
+    nombre = os.path.basename(carpeta)
+    if cfg.get("publicado"): continue
+    if FORZAR and FORZAR != nombre: continue
+    if not FORZAR:
+        if not cfg.get("aprobado"): continue
+        if datetime.datetime.fromisoformat(cfg["fecha_hora"]) > ahora: continue
+    if cfg["formato"] != "REELS": print("formato no soportado todavía:", cfg["formato"]); continue
+    print("publicando", nombre)
+    mid, link = publicar_reel(carpeta, cfg)
+    cfg.update(publicado=True, media_id=mid, permalink=link, publicado_en=ahora.isoformat())
+    json.dump(cfg, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("PUBLICADO", nombre, link); hechos += 1
+print("listo,", hechos, "publicaciones")

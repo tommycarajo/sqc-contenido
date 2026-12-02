@@ -1,0 +1,30 @@
+name: Publicar en Instagram
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      caso:
+        description: "Carpeta del caso a publicar ya (ej. 001-radio). Vacío = solo los aprobados cuya hora llegó."
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar lo que corresponda
+        env:
+          TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          IG_ID: "17841479937209687"
+          FORZAR_CASO: ${{ github.event.inputs.caso }}
+        run: python3 motor/publicar.py
+      - name: Guardar estado
+        run: |
+          git config user.name "SQC Publicador"
+          git config user.email "actions@users.noreply.github.com"
+          git add casos/*/publicar.json
+          git diff --cached --quiet || (git commit -m "Publicado: estado actualizado" && git push)
