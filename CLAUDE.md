@@ -35,3 +35,4 @@ Producción de un caso: `motor/build_board.py` (tablero) → `motor/render.py` (
 - Veredicto en escala de tres, siempre con la prueba a la vista (qué lo afirma, qué lo pone en duda, qué lo niega): CONFIRMADO / AMBIGUO / NO SE SOSTIENE. Nunca "falso" sin mostrar el documento.
 - Mismas reglas y misma dureza para cualquier gobierno o partido. Sin adjetivos ni opinión. No se acusa a personas: solo documentos y lo publicado, atribuido.
 - Identidad visual propia, distinta de la de investigación histórica (tablero de detective). El sello SQC es el ancla común.
+- Propuesta de temas (lista semanal): solo la afirmación atribuida + el documento primario a consultar (link al documento, nunca a una nota) + por qué importa. Sin veredictos ni "veredictos probables" y sin adelantar qué dice el documento: el veredicto sale recién después de leer el documento original. Los medios son la afirmación; el documento es la prueba.
