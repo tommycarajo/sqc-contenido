@@ -29,3 +29,9 @@ Producción de un caso: `motor/build_board.py` (tablero) → `motor/render.py` (
 - Emojis: pocos y con función (🗂 veredicto, 👇 comentarios, uno del tema).
 - Historias: el día de cada posteo, 1–2 complementarias. Las de stickers las sube Martín a mano; Claude le recuerda unos minutos antes con archivo, hora y sticker. Las demás se publican por API (`publicar.json` con formato STORIES).
 - Guiones futuros: apuntar a 35–45 s.
+
+## Sección nueva: chequeo de actualidad (aprobada 2/12/2026, prueba de 4 semanas, 1 por semana)
+- Una noticia contada por medios de distintas veredas + el documento original (Boletín Oficial, proyecto, INDEC, fallo).
+- Veredicto en escala de tres, siempre con la prueba a la vista (qué lo afirma, qué lo pone en duda, qué lo niega): CONFIRMADO / AMBIGUO / NO SE SOSTIENE. Nunca "falso" sin mostrar el documento.
+- Mismas reglas y misma dureza para cualquier gobierno o partido. Sin adjetivos ni opinión. No se acusa a personas: solo documentos y lo publicado, atribuido.
+- Identidad visual propia, distinta de la de investigación histórica (tablero de detective). El sello SQC es el ancla común.
