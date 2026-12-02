@@ -1,0 +1,27 @@
+name: Voz del caso (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs:
+      caso:
+        description: "Carpeta del caso (ej. 001-radio)"
+        required: true
+      voz:
+        description: "melanie o carlos (o un voice_id)"
+        default: "carlos"
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar voz
+        env:
+          XI: ${{ secrets.ELEVENLABS_API_KEY }}
+          CASO: ${{ github.event.inputs.caso }}
+          VOZ: ${{ github.event.inputs.voz }}
+        run: python3 motor/voz_eleven.py
+      - name: Guardar
+        run: |
+          git config user.name "SQC Bot"; git config user.email "actions@users.noreply.github.com"
+          git add casos; git diff --cached --quiet || (git commit -m "Voz generada" && git push)
