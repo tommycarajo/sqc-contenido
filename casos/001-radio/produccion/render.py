@@ -98,40 +98,55 @@ def make_stamp(text, color, size=110):
     a[m, 3] = (a[m, 3] * 0.35).astype(np.uint8)
     return Image.fromarray(a)
 RED = (196, 28, 28, 235)
+FR = json.load(open("frases.json", encoding="utf-8"))
 stamps = [  # (start, end, image, anchor, board(True)/screen(False), angle)
     (0.25, s2 - 0.1, make_stamp("CASO N.º 001", RED, 120), (700, 330), False, -6),
     (s2 + 3.6, TOTAL, make_stamp("27/8/1920", RED, 150), C("painting", 430, 560), True, -8),
     (s4 + d4 * 0.6 + 0.8, TOTAL, make_stamp("HUBO OTROS ANTES", RED, 110), C("chron", 0, 330), True, 4),
-    (s5 + 2.4, TOTAL, make_stamp("ANTES QUE KDKA", RED, 110), C("kdka", 0, 250), True, -4),
+    (s5 + FR[4][1][1] - 0.2, TOTAL, make_stamp("ANTES QUE KDKA", RED, 110), C("kdka", 0, 250), True, -4),
     (s6 + 0.2, END_CARD, make_stamp("VERSIÓN DISCUTIDA", (20, 20, 20, 235), 120), (540, 980), False, -4),
 ]
 for st in stamps: add(st[0], thud())
+_n = int(0.5 * SR); _h = rng.standard_normal(_n) * np.sin(np.pi * np.arange(_n) / _n) ** 0.5 * 0.18
+_h = _h - np.convolve(_h, np.ones(8) / 8, mode="same")
+add(END_CARD + 0.25, _h)
 
 # ---------- captions ----------
-CAPF = font("SpecialElite-Regular.ttf", 62)
-def chunks(txt):
-    words = txt.split(); out, cur = [], []
+CAPF = font("SpecialElite-Regular.ttf", 64)
+FR = json.load(open("frases.json", encoding="utf-8"))
+SHOW = [("el veintisiete de agosto de mil novecientos veinte", "el 27 de agosto de 1920"),
+        ("mil novecientos diecinueve", "1919"), ("mil novecientos veinte", "1920"),
+        ("radio ka de ka a", "radio KDKA"), ("Caso uno", "Caso 1")]
+def show(t):
+    for x, y in SHOW:
+        t = t.replace(x, y).replace(x.capitalize(), y[0].upper() + y[1:])
+    return t
+MAXC = 20
+def wrap(words):
+    lines, cur = [], []
     for w in words:
+        if cur and len(" ".join(cur + [w])) > MAXC: lines.append(cur); cur = []
         cur.append(w)
-        if len(" ".join(cur)) > 22 or w.endswith((".", "?", ":", ",")) and len(cur) >= 2:
-            out.append(cur); cur = []
-    if cur: out.append(cur)
-    return out
-cap_events = []  # (t_word, chunk_idx_global, words_shown)
-CH = []
-for st, du, _, txt in segs:
-    ch = chunks(txt); total_chars = sum(len(w) + 1 for c in ch for w in c); acc = 0
-    for c in ch:
-        start = st + du * acc / total_chars
-        times = []
-        for w in c:
-            times.append(st + du * acc / total_chars); acc += len(w) + 1
-        CH.append((start, st + du * acc / total_chars + 0.25, c, times))
+    if cur: lines.append(cur)
+    return lines
+CH = []  # (start, end, [line words], [word times])
+for (st, du, _, _), frases in zip(segs, FR):
+    for f0, f1, txt in frases:
+        words = show(txt).split()
+        lines = wrap(words)
+        groups = [lines[i:i + 2] for i in range(0, len(lines), 2)]
+        total = sum(len(w) + 1 for w in words); acc = 0
+        for g in groups:
+            gw = [w for ln in g for w in ln]; times = []
+            for w in gw:
+                times.append(st + f0 + (f1 - f0) * acc / total); acc += len(w) + 1
+            CH.append((times[0], st + f0 + (f1 - f0) * acc / total + 0.2, g, times))
 def caption_at(tm):
-    for i, (a, b, words, times) in enumerate(CH):
-        nxt = CH[i + 1][0] if i + 1 < len(CH) else b
-        if a <= tm < max(b, min(nxt, b + 0.4)):
-            return [w for w, wt in zip(words, times) if wt <= tm]
+    for i, (a, b, g, times) in enumerate(CH):
+        nxt = CH[i + 1][0] if i + 1 < len(CH) else b + 0.3
+        if a <= tm < min(nxt, b + 0.5):
+            n = sum(1 for t in times if t <= tm)
+            return g, n
     return None
 
 # ---------- frame fx ----------
@@ -140,14 +155,23 @@ vig = 1 - 0.55 * (((xx - OW / 2) / (OW * 0.75)) ** 2 + ((yy - OH / 2) / (OH * 0.
 vig = np.clip(vig, 0.35, 1)[..., None].astype(np.float32)
 grains = [np.random.default_rng(i).normal(0, 4.5, (OH // 2, OW // 2)).astype(np.float32) for i in range(6)]
 
-def end_card(alpha):
-    im = Image.new("RGB", (OW, OH), (239, 233, 220)); d = ImageDraw.Draw(im)
-    d.rectangle([400, 640, 680, 800], fill=(196, 28, 28))
-    d.text((540, 720), "SQC", fill=(255, 255, 255), font=font("Anton-Regular.ttf", 110), anchor="mm")
-    d.text((540, 900), "Según Quién Cuente", fill=(25, 25, 25), font=font("SpecialElite-Regular.ttf", 64), anchor="mm")
-    d.text((540, 1040), "Fuentes en la descripción.", fill=(25, 25, 25), font=font("SpecialElite-Regular.ttf", 50), anchor="mm")
-    d.text((540, 1160), "¿Vos lo sabías?", fill=(196, 28, 28), font=font("PermanentMarker-Regular.ttf", 76), anchor="mm")
-    return im, alpha
+import sys as _s; _s.path.insert(0, "../logo")
+import stencil as _T
+WALL = _T.wall(1).convert("RGB").resize((OW, OW)).resize((OW, OH))
+LOGO = Image.open("sqc_logo_estencil.png").resize((860, 860), Image.LANCZOS)
+EC_TXT = Image.new("RGBA", (OW, OH), (0, 0, 0, 0)); _d = ImageDraw.Draw(EC_TXT)
+_d.text((540, 1330), "Fuentes en la descripción.", fill=(25, 25, 25), font=font("SpecialElite-Regular.ttf", 54), anchor="mm")
+_d.text((540, 1460), "¿Vos lo sabías?", fill=(186, 24, 26), font=font("PermanentMarker-Regular.ttf", 84), anchor="mm")
+def end_card(dt):
+    im = WALL.copy().convert("RGBA")
+    p = min(1, max(0, (dt - 0.25) / 0.45))
+    if p > 0:
+        lg = LOGO.copy(); lg.putalpha(lg.split()[3].point(lambda v: int(v * p)))
+        im.alpha_composite(lg, (110, 400))
+    q = min(1, max(0, (dt - 0.8) / 0.4))
+    if q > 0:
+        t = EC_TXT.copy(); t.putalpha(t.split()[3].point(lambda v: int(v * q))); im.alpha_composite(t)
+    return im.convert("RGB"), 1
 
 def frame(fi):
     tm = fi / FPS
@@ -168,24 +192,23 @@ def frame(fi):
         if p < 1:
             al = s.split()[3].point(lambda v: int(v * p)); s.putalpha(al)
         im.alpha_composite(s, (int(px - s.width / 2), int(py - s.height / 2)))
-    words = caption_at(tm)
-    if words and tm < END_CARD:
-        full = None
-        for (a, b, ws, _) in CH:
-            if ws[:len(words)] == words and a <= tm: full = ws
-        txt = " ".join(words)
+    cap = caption_at(tm)
+    if cap and tm < END_CARD:
+        g, n = cap
         d = ImageDraw.Draw(im)
-        fulltxt = " ".join(full or words)
-        tw = CAPF.getlength(fulltxt)
-        bx0, by = (OW - tw) / 2 - 30, 1420
-        d.rectangle([bx0, by, bx0 + tw + 60, by + 100], fill=(245, 240, 228, 240))
-        d.text((bx0 + 30, by + 18), txt, fill=(20, 20, 20), font=CAPF)
+        widths = [CAPF.getlength(" ".join(ln)) for ln in g]
+        bw = max(widths) + 60; bx0 = (OW - bw) / 2; by = 1400; lh = 84
+        d.rectangle([bx0, by, bx0 + bw, by + 24 + lh * len(g)], fill=(245, 240, 228, 240))
+        k = 0
+        for j, ln in enumerate(g):
+            vis = ln[:max(0, n - k)]; k += len(ln)
+            if vis: d.text((bx0 + 30, by + 16 + j * lh), " ".join(vis), fill=(20, 20, 20), font=CAPF)
     arr = np.asarray(im.convert("RGB"), np.float32)
     g = grains[(fi // 2) % 6]; g = np.repeat(np.repeat(g, 2, 0), 2, 1)
     arr = arr * vig + g[..., None]
     out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     if tm >= END_CARD:
-        ec, _ = end_card(1)
+        ec, _ = end_card(tm - END_CARD)
         a = min(1, (tm - END_CARD) / 0.4)
         out = Image.blend(out, ec, a)
     return out
