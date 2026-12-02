@@ -1,13 +1,87 @@
-{"numero": 2, "veredicto": "SIN CONFIRMAR", "voz": "melanie", "salida": "salida/reel.mp4",
+{
+ "numero": 2,
+ "veredicto": "SIN CONFIRMAR",
+ "voz": "melanie",
+ "salida": "salida/reel.mp4",
  "musica": "/home/claude/sqc-contenido/musica/opera-of-masks-and-oaths_djovan.mp3",
- "carpeta": {"titulo": "¿DE DÓNDE VIENE EL CHE?", "sub": "Río de la Plata · origen discutido"},
- "foto1": {"img": "imagenes/mapuche.jpg", "pie": "Familia mapuche, s. XIX", "ancho": 880},
- "nota": {"titulo": "RAE", "lineas": ["Para llamar o", "pedir atención", "a alguien."]},
- "foto2": {"img": "imagenes/lenz.jpg", "pie": "Rodolfo Lenz", "ancho": 950},
- "ficha2": {"titulo": "TEORÍAS", "lineas": ["Mapuche: che = gente.", "Guaraní: che = mi.", "Valenciano: «cé».", "En Chile no se usa."]},
- "ficha3": {"titulo": "GUARANÍ", "lineas": ["Che irú:", "mi compañero.", "(J. P. Rona)"]},
+ "carpeta": {
+  "titulo": "¿DE DÓNDE VIENE EL CHE?",
+  "sub": "Río de la Plata · origen discutido"
+ },
+ "foto1": {
+  "img": "imagenes/mapuche.jpg",
+  "pie": "Familia mapuche, s. XIX",
+  "ancho": 880
+ },
+ "nota": {
+  "titulo": "RAE",
+  "lineas": [
+   "Para llamar o",
+   "pedir atención",
+   "a alguien."
+  ]
+ },
+ "foto2": {
+  "img": "imagenes/lenz.jpg",
+  "pie": "Rodolfo Lenz",
+  "ancho": 950
+ },
+ "ficha2": {
+  "titulo": "TEORÍAS",
+  "lineas": [
+   "Mapuche: che = gente.",
+   "Guaraní: che = mi.",
+   "Valenciano: «cé».",
+   "En Chile no se usa."
+  ]
+ },
+ "ficha3": {
+  "titulo": "GUARANÍ",
+  "lineas": [
+   "Che irú:",
+   "mi compañero.",
+   "(J. P. Rona)"
+  ]
+ },
  "postit": "¿y vos,\nqué creés?",
- "sellos": [{"texto": "3 VERSIONES", "linea": 3, "frase": 1, "donde": "painting", "dx": 300, "dy": 450, "tam": 120, "ang": -7},
-            {"texto": "¿MAPUCHE?", "linea": 4, "frase": 1, "cuando": "fin", "donde": "mules", "dx": 150, "dy": 380, "tam": 110, "ang": 6},
-            {"texto": "¿GUARANÍ?", "linea": 5, "frase": 1, "donde": "kdka", "dx": 0, "dy": 230, "tam": 110, "ang": -4}],
- "mostrar": [["Caso dos", "Caso 2"]]}
+ "sellos": [
+  {
+   "texto": "3 VERSIONES",
+   "linea": 3,
+   "frase": 1,
+   "donde": "painting",
+   "dx": 300,
+   "dy": 450,
+   "tam": 120,
+   "ang": -7
+  },
+  {
+   "texto": "¿MAPUCHE?",
+   "linea": 4,
+   "frase": 1,
+   "cuando": "fin",
+   "donde": "mules",
+   "dx": 150,
+   "dy": 380,
+   "tam": 110,
+   "ang": 6
+  },
+  {
+   "texto": "¿GUARANÍ?",
+   "linea": 5,
+   "frase": 1,
+   "donde": "kdka",
+   "dx": 0,
+   "dy": 230,
+   "tam": 110,
+   "ang": -4
+  }
+ ],
+ "mostrar": [
+  [
+   "Caso dos",
+   "Caso 2"
+  ]
+ ],
+ "musica_nivel": 0.06
+}
