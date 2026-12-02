@@ -58,7 +58,7 @@ _raw = _sp.run(["ffmpeg", "-loglevel", "error", "-i", CASO["musica"],
                 "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 _m = np.frombuffer(_raw, np.float32)
 _m = np.tile(_m, int(np.ceil(N / len(_m))))[:N]
-_m = _m / (np.sqrt(np.mean(_m ** 2)) + 1e-9) * 0.13
+_m = _m / (np.sqrt(np.mean(_m ** 2)) + 1e-9) * CASO.get("musica_nivel", 0.075)
 x = np.arange(N) / SR
 fade = np.minimum(1, x / 1.0) * np.minimum(1, (TOTAL - x) / 2.0)
 music = _m * fade
@@ -225,7 +225,7 @@ if __name__ == "__main__":
             frame(int(tsec * FPS)).resize((360, 640)).save(f"still_{tsec:05.1f}.jpg")
         print("TOTAL", TOTAL, [round(s[0], 2) for s in segs]); sys.exit()
     _e = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
-    _duck = 1.0 - 0.6 * np.clip(_e / (np.percentile(_e[_e > 0], 60) + 1e-9), 0, 1)
+    _duck = 1.0 - CASO.get("musica_baja", 0.72) * np.clip(_e / (np.percentile(_e[_e > 0], 60) + 1e-9), 0, 1)
     _duck = np.convolve(_duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same")
     mix = voice * 1.0 + 0.6 * sfx + music * _duck
     mix = mix / max(1e-6, np.abs(mix).max()) * 0.9

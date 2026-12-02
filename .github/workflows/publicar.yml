@@ -16,6 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Traer el estado más reciente
+        run: git pull --ff-only origin main
       - name: Publicar lo que corresponda
         env:
           TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
