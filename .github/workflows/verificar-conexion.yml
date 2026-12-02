@@ -19,7 +19,7 @@ jobs:
           for host in graph.instagram.com graph.facebook.com; do
             echo "Probando $host ..."
             resp=$(curl -s -G "https://$host/v24.0/$IG_ID" \
-              --data-urlencode "fields=id,username,followers_count,media_count" \
+              --data-urlencode "fields=id,username,followers_count,follows_count,media_count" \
               --data-urlencode "access_token=$TOKEN")
             echo "$resp" | python3 -c "import json,sys; d=json.load(sys.stdin); print({k:v for k,v in d.items() if k!='access_token'})"
             if echo "$resp" | grep -q '"username"'; then echo "OK con $host"; echo "$host" > host.txt; ok=1; break; fi
