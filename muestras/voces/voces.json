@@ -1,0 +1,34 @@
+[
+  {
+    "archivo": "muestras/voces/1_melanie.mp3",
+    "nombre": "Melanie - Warm, Clear and Professional",
+    "voice_id": "bN1bDXgDIGX5lw0rtY2B",
+    "genero": "female",
+    "edad": "middle_aged",
+    "descripcion": "A warm, clear, and professional female voice with an Argentinian accent, ideal for interacting with users on online sales platforms. Her tone is friendly, trustworthy, and approachable, perfect for vi"
+  },
+  {
+    "archivo": "muestras/voces/2_carlos.mp3",
+    "nombre": "Carlos Pro - Argentinian Documentary & Radio",
+    "voice_id": "gBTPbHzRd0ZmV75Z5Zk4",
+    "genero": "male",
+    "edad": "middle_aged",
+    "descripcion": "Warm and controlled Argentinian Spanish male voice with a professional, broadcast-ready tone. Ideal for documentaries, YouTube narration, news-style content, and radio production. Clear diction, natur"
+  },
+  {
+    "archivo": "muestras/voces/3_malena.mp3",
+    "nombre": "Malena Tango - Storyteller",
+    "voice_id": "1WXz8v08ntDcSTeVXMN2",
+    "genero": "female",
+    "edad": "middle_aged",
+    "descripcion": "Clear, melodious voice, with the unmistakable Buenos Aires accent that transmits confidence without losing softness. Neither too fast nor too slow."
+  },
+  {
+    "archivo": "muestras/voces/4_javier.mp3",
+    "nombre": "Javier - Deep, Confident and Measured",
+    "voice_id": "FrrTxu4nrplZwLlMy2kD",
+    "genero": "male",
+    "edad": "young",
+    "descripcion": "A young Argentine male voice with a narrative and confident tone. Perfect for all types of content; podcasts or videos."
+  }
+]
