@@ -4,6 +4,6 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-02T19:00:00-03:00",
   "thumb_offset_ms": 1200,
-  "aprobado": false,
+  "aprobado": true,
   "publicado": false
 }
