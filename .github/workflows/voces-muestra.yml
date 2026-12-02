@@ -1,0 +1,25 @@
+name: Muestras de voces (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs:
+      cantidad:
+        description: "Cuántas voces probar"
+        default: "4"
+permissions:
+  contents: write
+jobs:
+  muestras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar muestras
+        env:
+          XI: ${{ secrets.ELEVENLABS_API_KEY }}
+          CANTIDAD: ${{ github.event.inputs.cantidad }}
+        run: |
+          if [ -z "$XI" ]; then echo "Falta el secreto ELEVENLABS_API_KEY"; exit 1; fi
+          python3 motor/voces_muestra.py
+      - name: Guardar
+        run: |
+          git config user.name "SQC Bot"; git config user.email "actions@users.noreply.github.com"
+          git add muestras; git diff --cached --quiet || (git commit -m "Muestras de voces" && git push)
