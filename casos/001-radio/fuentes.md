@@ -22,4 +22,4 @@ Veredicto: **VERSIÓN DISCUTIDA** — la primera del mundo, no; una de las pione
 
 ## Notas
 - Se descartó citar a Fessenden (Nochebuena de 1906) como hecho: hay historiadores que dudan de que esa emisión ocurriera como se cuenta.
-- Voz: Piper es_AR-daniela-high. Música: base sintetizada propia.
+- Voz: ElevenLabs, "Carlos Pro". Música: "Opera of Masks and Oaths" de djovan (Pixabay, licencia de contenido de Pixabay).

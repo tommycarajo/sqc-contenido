@@ -51,14 +51,16 @@ sfx = np.zeros(N, np.float32)
 def add(at, s):
     i = int(at * SR); sfx[i:i + len(s)] += s[:max(0, N - i)]
 
-# music bed: low suspense drone with slow pulse
+# music bed: Pixabay track (Opera of Masks and Oaths, djovan)
+import subprocess as _sp
+_raw = _sp.run(["ffmpeg", "-loglevel", "error", "-i", "/home/claude/sqc-contenido/musica/opera-of-masks-and-oaths_djovan.mp3",
+                "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+_m = np.frombuffer(_raw, np.float32)
+_m = np.tile(_m, int(np.ceil(N / len(_m))))[:N]
+_m = _m / (np.sqrt(np.mean(_m ** 2)) + 1e-9) * 0.13
 x = np.arange(N) / SR
-drone = (0.05 * np.sin(2 * np.pi * 55 * x) + 0.035 * np.sin(2 * np.pi * 82.4 * x + 0.3) + 0.025 * np.sin(2 * np.pi * 110.3 * x)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.25 * x))
-pulse_t = np.arange(0, TOTAL, 1.0)
-for pt in pulse_t:
-    add(pt, 0.12 * np.sin(2 * np.pi * 48 * np.arange(int(0.25 * SR)) / SR) * env(int(0.25 * SR), 0.01, 0.08))
-fade = np.minimum(1, x / 1.0) * np.minimum(1, (TOTAL - x) / 1.5)
-music = drone * fade
+fade = np.minimum(1, x / 1.0) * np.minimum(1, (TOTAL - x) / 2.0)
+music = _m * fade
 
 # ---------- camera ----------
 def C(k, dx=0, dy=0): return (I[k][0] + dx, I[k][1] + dy)
@@ -219,7 +221,10 @@ if __name__ == "__main__":
         for tsec in [0.5, s2+1, s2+4.5, s3+1.8, s4+2, s4+5.5, s5+3, s6+1.5, TOTAL - 0.5]:
             frame(int(tsec * FPS)).resize((360, 640)).save(f"still_{tsec:05.1f}.jpg")
         print("TOTAL", TOTAL, [round(s[0], 2) for s in segs]); sys.exit()
-    mix = voice * 1.0 + 0.6 * sfx + music * 0.8
+    _e = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
+    _duck = 1.0 - 0.6 * np.clip(_e / (np.percentile(_e[_e > 0], 60) + 1e-9), 0, 1)
+    _duck = np.convolve(_duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same")
+    mix = voice * 1.0 + 0.6 * sfx + music * _duck
     mix = mix / max(1e-6, np.abs(mix).max()) * 0.9
     with wave.open("mix.wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
