@@ -1,0 +1,18 @@
+name: Diagnóstico conexión Instagram
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultas
+        env:
+          TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          q() { echo "== $1"; curl -s -G "https://graph.facebook.com/v24.0/$1" --data-urlencode "fields=$2" --data-urlencode "access_token=$TOKEN" | python3 -c "import json,sys; print(json.dumps(json.load(sys.stdin))[:900])"; }
+          q me id,name
+          q me/accounts name,id,instagram_business_account
+          q 1188079463887767/owned_instagram_accounts id,username
+          q 1188079463887767/instagram_business_accounts id,username
+          q me/permissions ""
+          q 17841479937209687 id,username
