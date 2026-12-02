@@ -43,19 +43,36 @@ def publicar_reel(carpeta, cfg):
     info = call("GET", f"{API}/{pub['id']}", {"fields": "permalink,timestamp"})
     return pub["id"], info.get("permalink")
 
+def esperar(cid):
+    for _ in range(60):
+        st = call("GET", f"{API}/{cid}", {"fields": "status_code"})
+        if st.get("status_code") == "FINISHED": return
+        if st.get("status_code") in ("ERROR", "EXPIRED"): sys.exit(f"falló: {st}")
+        time.sleep(5)
+    sys.exit("tardó demasiado")
+
+def publicar_historia(carpeta, cfg):
+    repo = os.environ.get("GITHUB_REPOSITORY", "tommycarajo/sqc-contenido")
+    url = f"https://raw.githubusercontent.com/{repo}/main/{carpeta}/{cfg['imagen']}"
+    c = call("POST", f"{API}/{IG}/media", {"media_type": "STORIES", "image_url": url})
+    esperar(c["id"])
+    pub = call("POST", f"{API}/{IG}/media_publish", {"creation_id": c["id"]})
+    return pub["id"], None
+
 ahora = datetime.datetime.now(datetime.timezone.utc)
 hechos = 0
-for f in sorted(glob.glob("casos/*/publicar.json")):
+for f in sorted(glob.glob("casos/**/publicar.json", recursive=True)):
     carpeta = os.path.dirname(f); cfg = json.load(open(f, encoding="utf-8"))
-    nombre = os.path.basename(carpeta)
+    nombre = os.path.relpath(carpeta, "casos")
     if cfg.get("publicado"): continue
     if FORZAR and FORZAR != nombre: continue
     if not FORZAR:
         if not cfg.get("aprobado"): continue
         if datetime.datetime.fromisoformat(cfg["fecha_hora"]) > ahora: continue
-    if cfg["formato"] != "REELS": print("formato no soportado todavía:", cfg["formato"]); continue
-    print("publicando", nombre)
-    mid, link = publicar_reel(carpeta, cfg)
+    print("publicando", nombre, cfg["formato"])
+    if cfg["formato"] == "REELS": mid, link = publicar_reel(carpeta, cfg)
+    elif cfg["formato"] == "STORIES": mid, link = publicar_historia(carpeta, cfg)
+    else: print("formato no soportado todavía:", cfg["formato"]); continue
     cfg.update(publicado=True, media_id=mid, permalink=link, publicado_en=ahora.isoformat())
     json.dump(cfg, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("PUBLICADO", nombre, link); hechos += 1

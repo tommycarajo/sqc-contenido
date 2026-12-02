@@ -26,5 +26,5 @@ jobs:
         run: |
           git config user.name "SQC Publicador"
           git config user.email "actions@users.noreply.github.com"
-          git add casos/*/publicar.json
+          git add casos
           git diff --cached --quiet || (git commit -m "Publicado: estado actualizado" && git push)
