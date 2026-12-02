@@ -2,7 +2,7 @@
   "formato": "REELS",
   "texto": "texto.txt",
   "fecha_hora": "2026-12-04T22:00:00-03:00",
-  "aprobado": false,
+  "aprobado": true,
   "publicado": false,
   "video": "salida/reel.mp4",
   "thumb_offset_ms": 1200
