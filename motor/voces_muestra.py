@@ -17,14 +17,24 @@ voces = req(f"https://api.elevenlabs.io/v1/shared-voices?{q}").get("voices", [])
 print(len(voces), "voces argentinas encontradas")
 for v in voces[:15]:
     print("-", v["name"], "|", v.get("gender"), v.get("age"), v.get("use_case"), "|", v.get("descriptive"), "|", v["voice_id"])
-mias = {v["name"]: v["voice_id"] for v in req("https://api.elevenlabs.io/v1/voices")["voices"]}
+try:
+    mias = {v["name"]: v["voice_id"] for v in req("https://api.elevenlabs.io/v1/voices")["voices"]}
+except Exception:
+    mias = {}
 os.makedirs("muestras/voces", exist_ok=True); hechas = []
-for v in voces[:N]:
-    nombre = "SQC " + v["name"][:20]
-    vid = mias.get(nombre) or req(f"https://api.elevenlabs.io/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", {"new_name": nombre})["voice_id"]
-    audio = req(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
+ELEGIDAS = [x for x in os.environ.get("VOCES", "").split(",") if x]
+if ELEGIDAS: voces = [v for v in voces if v["voice_id"] in ELEGIDAS]
+def tts(vid):
+    return req(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128",
                 {"text": FRASE, "model_id": "eleven_multilingual_v2",
                  "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": 0.95}}, raw=True)
+for v in voces[:N]:
+    nombre = "SQC " + v["name"][:20]
+    try:
+        vid = mias.get(nombre, v["voice_id"]); audio = tts(vid)
+    except Exception:
+        vid = req(f"https://api.elevenlabs.io/v1/voices/add/{v['public_owner_id']}/{v['voice_id']}", {"new_name": nombre})["voice_id"]
+        audio = tts(vid)
     archivo = f"muestras/voces/{len(hechas)+1}_{v['name'].split()[0].lower()}.mp3"
     open(archivo, "wb").write(audio)
     hechas.append({"archivo": archivo, "nombre": v["name"], "voice_id": vid, "genero": v.get("gender"), "edad": v.get("age"), "descripcion": v.get("description", "")[:200]})

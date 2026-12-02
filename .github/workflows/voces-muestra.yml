@@ -5,6 +5,9 @@ on:
       cantidad:
         description: "Cuántas voces probar"
         default: "4"
+      voces:
+        description: "IDs de voces separados por coma (opcional)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -16,6 +19,7 @@ jobs:
         env:
           XI: ${{ secrets.ELEVENLABS_API_KEY }}
           CANTIDAD: ${{ github.event.inputs.cantidad }}
+          VOCES: ${{ github.event.inputs.voces }}
         run: |
           if [ -z "$XI" ]; then echo "Falta el secreto ELEVENLABS_API_KEY"; exit 1; fi
           python3 motor/voces_muestra.py
