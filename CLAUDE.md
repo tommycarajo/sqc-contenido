@@ -20,3 +20,12 @@ Producción de un caso: `motor/build_board.py` (tablero) → `motor/render.py` (
 - ID de la cuenta @segunquiencuente: `17841479937209687`.
 - Token en el secreto de GitHub `INSTAGRAM_ACCESS_TOKEN`. Permisos: instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_insights, pages_read_engagement, pages_show_list.
 - App de Meta: "SQC Publicador" (ID 2043104496378050), portfolio "Segun Quien Cuente", usuario del sistema "SQC Publicador Bot".
+
+## Decisiones (2/12/2026)
+- Bio (opción A): "Te contaron la historia argentina… ¿pero quién te la contó? 🗂 / Mitos, verdades y chismes con fuentes / Vos sacá tus conclusiones 👇". Nombre: "Según Quién Cuente | Historia argentina". Cuenta de empresa.
+- Logo: sello estencil de aerosol (marca/sqc_logo_estencil.png) para cierres; perfil: fondo negro, SQC blanco, anillo rojo (marca/perfil_negro_2.jpg).
+- Voces ElevenLabs rotando: Carlos Pro y Melanie (`motor/voz_eleven.py`, workflow "Voz del caso"). Tono informativo ("Caso N: ..."), no tono charla (descartado).
+- Música: Pixabay, teatral (caso 001: "Opera of Masks and Oaths", djovan). Martín baja la pista; Claude no puede bajar de Pixabay sin Chrome.
+- Emojis: pocos y con función (🗂 veredicto, 👇 comentarios, uno del tema).
+- Historias: el día de cada posteo, 1–2 complementarias. Las de stickers las sube Martín a mano; Claude le recuerda unos minutos antes con archivo, hora y sticker. Las demás se publican por API (`publicar.json` con formato STORIES).
+- Guiones futuros: apuntar a 35–45 s.
