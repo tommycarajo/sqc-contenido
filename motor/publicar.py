@@ -24,13 +24,11 @@ def call(method, url, data=None, headers=None, body=None):
 def publicar_reel(carpeta, cfg):
     texto = open(os.path.join(carpeta, cfg["texto"]), encoding="utf-8").read().strip()
     video = os.path.join(carpeta, cfg["video"]); size = os.path.getsize(video)
-    c = call("POST", f"{API}/{IG}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": texto,
+    repo = os.environ.get("GITHUB_REPOSITORY", "tommycarajo/sqc-contenido")
+    vurl = f"https://raw.githubusercontent.com/{repo}/main/{carpeta}/{cfg['video']}"
+    c = call("POST", f"{API}/{IG}/media", {"media_type": "REELS", "video_url": vurl, "caption": texto,
              "share_to_feed": "true", "thumb_offset": str(cfg.get("thumb_offset_ms", 0))})
-    cid = c["id"]; print("contenedor", cid)
-    up = call("POST", f"https://rupload.facebook.com/ig-api-upload/v24.0/{cid}",
-              headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(size)},
-              body=open(video, "rb").read())
-    print("subida", up)
+    cid = c["id"]; print("contenedor", cid, "desde", vurl)
     for _ in range(60):
         st = call("GET", f"{API}/{cid}", {"fields": "status_code,status"})
         print("estado", st.get("status_code"), st.get("status", ""))
