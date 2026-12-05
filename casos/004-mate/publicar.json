@@ -3,7 +3,10 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-05T19:00:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "salida/reel.mp4",
-  "thumb_offset_ms": 1200
+  "thumb_offset_ms": 1200,
+  "media_id": "18103205585546174",
+  "permalink": "https://www.instagram.com/reel/DglTsrhyuaE/",
+  "publicado_en": "2026-12-05T22:02:43.408240+00:00"
 }
