@@ -3,7 +3,7 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-06T12:30:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "imagenes": [
     "salida/carrusel_1.jpg",
     "salida/carrusel_2.jpg",
@@ -13,5 +13,8 @@
     "salida/carrusel_6.jpg",
     "salida/carrusel_7.jpg",
     "salida/carrusel_8.jpg"
-  ]
+  ],
+  "media_id": "18183138916391058",
+  "permalink": "https://www.instagram.com/p/DgnLqZpjDtb/",
+  "publicado_en": "2026-12-06T15:31:06.371568+00:00"
 }
