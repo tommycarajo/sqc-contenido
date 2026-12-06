@@ -30,13 +30,10 @@ Producción de un caso: `motor/build_board.py` (tablero) → `motor/render.py` (
 - Historias: el día de cada posteo, 1–2 complementarias. Las de stickers las sube Martín a mano; Claude le recuerda unos minutos antes con archivo, hora y sticker. Las demás se publican por API (`publicar.json` con formato STORIES).
 - Guiones futuros: apuntar a 35–45 s.
 
-## Sección nueva: chequeo de actualidad (aprobada 2/12/2026, prueba de 4 semanas, 1 por semana)
-- Una noticia contada por medios de distintas veredas + el documento original (Boletín Oficial, proyecto, INDEC, fallo).
-- Veredicto en escala de tres, siempre con la prueba a la vista (qué lo afirma, qué lo pone en duda, qué lo niega): CONFIRMADO / AMBIGUO / NO SE SOSTIENE. Nunca "falso" sin mostrar el documento.
-- Mismas reglas y misma dureza para cualquier gobierno o partido. Sin adjetivos ni opinión. No se acusa a personas: solo documentos y lo publicado, atribuido.
-- Identidad visual propia, distinta de la de investigación histórica (tablero de detective). El sello SQC es el ancla común.
-- Propuesta de temas (lista semanal): solo la afirmación atribuida + el documento primario a consultar (link al documento, nunca a una nota) + por qué importa. Sin veredictos ni "veredictos probables" y sin adelantar qué dice el documento: el veredicto sale recién después de leer el documento original. Los medios son la afirmación; el documento es la prueba.
-- Estética de chequeos (aprobada 2/12/2026): "Expediente oficial" (marca/chequeo/bocetos_B.jpg, código en marca/chequeo/boceto.py). Papel rayado con membrete negro "SEGÚN QUIÉN CUENTE · CHEQUEO N.º NNN · FOJA n/N", artículo de ley "escaneado" subrayado en rojo, tipografías Old Standard + IBM Plex Mono + Anton. Veredictos en sellos: CONFIRMADO verde, AMBIGUO amarillo, NO SE SOSTIENE rojo. Cierre con "Guardalo" + sello SQC. El texto del posteo lleva aviso: "Es lo que dice la ley en general; ante un caso concreto, consultá con un abogado laboralista o tu gremio" (adaptar al tema).
-- Chequeo #1 (lunes 7/12): Fondo de Asistencia Laboral / indemnizaciones. Abre con "lo que cambió y lo que no" (art. 51) porque es lo que más se pregunta la gente. Tema del gas (Lanús) descartado por Martín.
+## Línea editorial (decisión de Martín, 6/12/2026)
+- Se DESCARTA la sección de chequeo de actualidad. No se hace política actual ni chequeo de noticias/gobiernos.
+- La cuenta se dedica a: historia, curiosidades, dilemas y versiones de cosas de Argentina, tanto históricas como actuales (sociedad, costumbres, lenguaje, ciencia, cultura), pero nunca política actual.
+- El material del chequeo (marca/chequeo/, borrador del FAL) queda archivado y no se publica.
+- Lunes vuelven a ser días de contenido normal. Formatos: Reels para relatos; carruseles para datos para guardar.
 - Comentarios (Martín, 2/12/2026): responder TODO, siempre con respeto y sin generar más polémica. Política completa en comentarios/politica.md. Flujo: workflow "Comentarios de Instagram" (modo leer → comentarios/pendientes.json; escribir comentarios/respuestas.json; modo responder). Solo se ocultan spam, estafas y discurso de odio.
-- Rutina de Martín: jueves elige tema de chequeo; viernes 18:00 aprueba el lote de la semana siguiente; 2 historias con sticker por semana a mano; lunes lee el reporte; una vez por mes baja música de Pixabay.
+- Rutina de Martín: viernes 18:00 aprueba el lote de la semana siguiente; 2 historias con sticker por semana a mano; lunes lee el reporte; una vez por mes baja música de Pixabay.
