@@ -1,0 +1,107 @@
+{
+ "numero": 6,
+ "veredicto": "VERSIÓN DISCUTIDA",
+ "voz": "carlos",
+ "salida": "salida/reel.mp4",
+ "musica": "/home/claude/sqc-contenido/musica/opera-of-masks-and-oaths_djovan.mp3",
+ "carpeta": {
+  "titulo": "¿LA BIROME ES ARGENTINA?",
+  "sub": "Buenos Aires · 1943"
+ },
+ "foto1": {
+  "img": "imagenes/aviso1945.jpg",
+  "pie": "Aviso de la Birome, 1945",
+  "ancho": 930
+ },
+ "foto2": {
+  "img": "imagenes/biro.jpg",
+  "pie": "Ladislao Biro, c. 1950",
+  "ancho": 820
+ },
+ "nota": {
+  "titulo": "PATENTE",
+  "lineas": [
+   "Buenos Aires, 1943.",
+   "BIRO + MEYNE",
+   "= BIROME"
+  ]
+ },
+ "ficha2": {
+  "titulo": "1888",
+  "lineas": [
+   "John Loud, EE.UU.:",
+   "bolígrafo para",
+   "marcar cuero."
+  ]
+ },
+ "ficha3": {
+  "titulo": "HECHA ACÁ",
+  "lineas": [
+   "Biro, Meyne & Biro,",
+   "Alsina 633,",
+   "Buenos Aires."
+  ]
+ },
+ "postit": "¿argentina\no húngara?",
+ "sellos": [
+  {
+   "texto": "BIRO + MEYNE",
+   "linea": 2,
+   "frase": 2,
+   "donde": "painting",
+   "dx": 0,
+   "dy": 420,
+   "tam": 110,
+   "ang": -6
+  },
+  {
+   "texto": "HÚNGARO",
+   "linea": 3,
+   "frase": 2,
+   "donde": "mules",
+   "dx": 0,
+   "dy": 420,
+   "tam": 130,
+   "ang": 5
+  },
+  {
+   "texto": "PRIMERA PATENTE",
+   "linea": 4,
+   "frase": 2,
+   "donde": "chron",
+   "dx": 0,
+   "dy": 300,
+   "tam": 90,
+   "ang": -4
+  },
+  {
+   "texto": "FABRICADA ACÁ",
+   "linea": 5,
+   "frase": 1,
+   "donde": "kdka",
+   "dx": 0,
+   "dy": 230,
+   "tam": 100,
+   "ang": 4
+  }
+ ],
+ "mostrar": [
+  [
+   "mil novecientos cuarenta y tres",
+   "1943"
+  ],
+  [
+   "mil novecientos treinta y ocho",
+   "1938"
+  ],
+  [
+   "mil ochocientos ochenta y ocho",
+   "1888"
+  ],
+  [
+   "Caso seis",
+   "Caso 6"
+  ]
+ ],
+ "musica_nivel": 0.075
+}
