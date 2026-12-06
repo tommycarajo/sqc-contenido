@@ -32,7 +32,7 @@ Producción de un caso: `motor/build_board.py` (tablero) → `motor/render.py` (
 
 ## Línea editorial (decisión de Martín, 6/12/2026)
 - Se DESCARTA la sección de chequeo de actualidad. No se hace política actual ni chequeo de noticias/gobiernos.
-- La cuenta se dedica a: historia, curiosidades, dilemas y versiones de cosas de Argentina, tanto históricas como actuales (sociedad, costumbres, lenguaje, ciencia, cultura), pero nunca política actual.
+- La cuenta se dedica a: historia, curiosidades, dilemas y versiones de cosas de Argentina, tanto históricas como actuales (sociedad, costumbres, lenguaje, ciencia), y también cultura argentina (música, tango y folklore, cine, literatura, comida, fútbol y deporte, fiestas y tradiciones, personajes populares), pero nunca política actual.
 - El material del chequeo (marca/chequeo/, borrador del FAL) queda archivado y no se publica.
 - Lunes vuelven a ser días de contenido normal. Formatos: Reels para relatos; carruseles para datos para guardar.
 - Comentarios (Martín, 2/12/2026): responder TODO, siempre con respeto y sin generar más polémica. Política completa en comentarios/politica.md. Flujo: workflow "Comentarios de Instagram" (modo leer → comentarios/pendientes.json; escribir comentarios/respuestas.json; modo responder). Solo se ocultan spam, estafas y discurso de odio.
