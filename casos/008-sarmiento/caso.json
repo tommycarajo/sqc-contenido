@@ -1,0 +1,97 @@
+{
+ "numero": 8,
+ "veredicto": "SIN CONFIRMAR",
+ "voz": "melanie",
+ "salida": "salida/reel.mp4",
+ "musica": "/home/claude/sqc-contenido/musica/opera-of-masks-and-oaths_djovan.mp3",
+ "carpeta": {
+  "titulo": "¿NUNCA FALTÓ A LA ESCUELA?",
+  "sub": "Sarmiento · San Juan"
+ },
+ "foto1": {
+  "img": "imagenes/recuerdos1850.jpg",
+  "pie": "Recuerdos de provincia, 1850",
+  "ancho": 900
+ },
+ "foto2": {
+  "img": "imagenes/sarmiento1845.jpg",
+  "pie": "Sarmiento en 1845",
+  "ancho": 820
+ },
+ "nota": {
+  "titulo": "LO DICE ÉL",
+  "lineas": [
+   "«Nueve años sin",
+   "haber faltado",
+   "un solo día»."
+  ]
+ },
+ "ficha2": {
+  "titulo": "CASA ROSADA",
+  "lineas": [
+   "Escuela de la Patria:",
+   "1815 a 1821.",
+   "Seis años."
+  ]
+ },
+ "ficha3": {
+  "titulo": "BILLIKEN",
+  "lineas": [
+   "Después de no poder",
+   "estudiar en Bs. As.:",
+   "«faltó mucho»."
+  ]
+ },
+ "postit": "¿y quién\nlo anotó?",
+ "sellos": [
+  {
+   "texto": "AUTOBIOGRAFÍA",
+   "linea": 2,
+   "frase": 1,
+   "donde": "note1",
+   "dx": 0,
+   "dy": 230,
+   "tam": 90,
+   "ang": -5
+  },
+  {
+   "texto": "6, NO 9",
+   "linea": 3,
+   "frase": 2,
+   "donde": "chron",
+   "dx": 0,
+   "dy": 280,
+   "tam": 120,
+   "ang": -4
+  },
+  {
+   "texto": "FALTÓ MUCHO",
+   "linea": 4,
+   "frase": 1,
+   "donde": "kdka",
+   "dx": 0,
+   "dy": 230,
+   "tam": 100,
+   "ang": 4
+  }
+ ],
+ "mostrar": [
+  [
+   "mil ochocientos cincuenta",
+   "1850"
+  ],
+  [
+   "mil ochocientos quince",
+   "1815"
+  ],
+  [
+   "mil ochocientos veintiuno",
+   "1821"
+  ],
+  [
+   "Caso ocho",
+   "Caso 8"
+  ]
+ ],
+ "musica_nivel": 0.06
+}

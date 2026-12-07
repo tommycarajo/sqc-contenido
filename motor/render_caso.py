@@ -65,8 +65,13 @@ music = _m * fade
 
 # ---------- camera ----------
 def C(k, dx=0, dy=0): return (I[k][0] + dx, I[k][1] + dy)
-s1, s2, s3, s4, s5, s6, s7 = [s[0] for s in segs]
-d2, d4 = segs[1][1], segs[3][1]
+if len(segs) == 7:
+    s1, s2, s3, s4, s5, s6, s7 = [s[0] for s in segs]
+    d2, d4 = segs[1][1], segs[3][1]
+else:  # 6 líneas: la 3 cubre sticky + mules/chron
+    s1, s2, s3, s5, s6, s7 = [s[0] for s in segs]
+    d2 = segs[1][1]; d3 = segs[2][1]
+    s4 = s3 + d3 * 0.35; d4 = d3 * 0.65
 keys = [
     (0.0, C("folder", 0, 450), 2950),
     (s1 + 2.6, C("folder", 0, 380), 2500),
