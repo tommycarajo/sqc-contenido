@@ -28,7 +28,8 @@ if names:
     for p in info({"titles": "|".join("File:" + n.replace("File:", "") for n in names)}): p["_q"] = "archivo"; pages.append(p)
 for p in pages:
     if "imageinfo" not in p: continue
-    ii = p["imageinfo"][0]; m = ii.get("extmetadata", {})
+    ii = p["imageinfo"][0]; m = ii.get("extmetadata") or {}
+    if not isinstance(m, dict): m = {}
     lic = m.get("LicenseShortName", {}).get("value", "")
     item = {"busqueda": p["_q"], "titulo": p["title"], "licencia": lic, "ancho": ii["width"], "alto": ii["height"],
             "autor": re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", ""))[:120],
