@@ -1,4 +1,4 @@
-"""Busca imágenes en Wikimedia Commons y baja miniaturas de las de dominio público.
+"""Busca imágenes y videos en Wikimedia Commons y baja miniaturas de las de dominio público.
 BUSQUEDAS: búsquedas separadas por '|'. ARCHIVOS: nombres de archivo exactos separados por '|'. DESTINO: carpeta.
 Escribe DESTINO/candidatos.json con licencia, autor, fecha y archivo local."""
 import json, os, sys, time, urllib.request, urllib.parse, re
@@ -14,7 +14,7 @@ def get(u, raw=False):
     return None
 PD = re.compile(r"(public domain|^PD|CC0|dominio p)", re.I)
 def info(params):
-    base = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280,
+    base = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1280,
             "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ImageDescription"}
     d = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(base, **params)))
     return list((d or {}).get("query", {}).get("pages", {}).values())
@@ -34,7 +34,13 @@ for p in pages:
             "autor": re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", ""))[:120],
             "fecha": re.sub("<[^>]+>", "", m.get("DateTimeOriginal", {}).get("value", ""))[:40],
             "descripcion": re.sub("<[^>]+>", "", m.get("ImageDescription", {}).get("value", ""))[:200],
-            "pagina": ii.get("descriptionurl"), "dominio_publico": bool(PD.search(lic))}
+            "pagina": ii.get("descriptionurl"), "dominio_publico": bool(PD.search(lic)),
+            "mime": ii.get("mime", ""), "bytes": ii.get("size", 0), "url_original": ii.get("url")}
+    # Videos de dominio público: se baja el archivo original (máx. 300 MB)
+    if item["dominio_publico"] and item["mime"].startswith("video") and item["bytes"] < 300e6:
+        vn = re.sub(r"[^A-Za-z0-9._-]+", "_", p["title"].replace("File:", ""))[:90]
+        b = get(ii["url"], raw=True)
+        if b: open(os.path.join(DEST, vn), "wb").write(b); item["video_local"] = vn
     if item["dominio_publico"] and ii.get("thumburl"):
         fn = re.sub(r"[^A-Za-z0-9._-]+", "_", p["title"].replace("File:", ""))[:80]
         if not fn.lower().endswith((".jpg", ".jpeg", ".png")): fn += ".jpg"
