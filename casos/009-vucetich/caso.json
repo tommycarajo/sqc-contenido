@@ -1,0 +1,111 @@
+{
+ "numero": 9,
+ "veredicto": "VERSIÓN DISCUTIDA",
+ "voz": "carlos",
+ "salida": "salida/reel.mp4",
+ "musica": "/home/claude/sqc-contenido/musica/opera-of-masks-and-oaths_djovan.mp3",
+ "carpeta": {
+  "titulo": "¿LAS HUELLAS SON ARGENTINAS?",
+  "sub": "Vucetich · La Plata"
+ },
+ "foto1": {
+  "img": "imagenes/vucetich.jpg",
+  "pie": "Juan Vucetich",
+  "ancho": 900
+ },
+ "foto2": {
+  "img": "imagenes/huella1892.jpg",
+  "pie": "Necochea, 1892",
+  "ancho": 760
+ },
+ "nota": {
+  "titulo": "1891",
+  "lineas": [
+   "La Plata: primeras",
+   "fichas de presos",
+   "por sus huellas."
+  ]
+ },
+ "ficha2": {
+  "titulo": "ANTES",
+  "lineas": [
+   "Francis Galton,",
+   "británico, ya",
+   "las estudiaba."
+  ]
+ },
+ "ficha3": {
+  "titulo": "LO ARGENTINO",
+  "lineas": [
+   "El sistema para",
+   "clasificarlas:",
+   "el primero que anduvo."
+  ]
+ },
+ "postit": "¿invento\no método?",
+ "sellos": [
+  {
+   "texto": "LA PLATA 1891",
+   "linea": 2,
+   "frase": 1,
+   "donde": "painting",
+   "dx": 0,
+   "dy": 420,
+   "tam": 100,
+   "ang": -6
+  },
+  {
+   "texto": "PRIMER CASO",
+   "linea": 3,
+   "frase": 4,
+   "donde": "mules",
+   "dx": 0,
+   "dy": 380,
+   "tam": 110,
+   "ang": 5
+  },
+  {
+   "texto": "GALTON",
+   "linea": 4,
+   "frase": 1,
+   "donde": "chron",
+   "dx": 0,
+   "dy": 280,
+   "tam": 120,
+   "ang": -4
+  },
+  {
+   "texto": "MÉTODO ARGENTINO",
+   "linea": 5,
+   "frase": 0,
+   "donde": "kdka",
+   "dx": 0,
+   "dy": 230,
+   "tam": 90,
+   "ang": 4
+  }
+ ],
+ "mostrar": [
+  [
+   "mil ochocientos noventa y uno",
+   "1891"
+  ],
+  [
+   "Caso nueve",
+   "Caso 9"
+  ]
+ ],
+ "musica_nivel": 0.075,
+ "portada": {
+  "img": "imagenes/caricatura.jpg",
+  "titulo": [
+   "¿LAS HUELLAS",
+   "DIGITALES SON",
+   "*ARGENTINAS*?"
+  ],
+  "foco": [
+   0.5,
+   0.3
+  ]
+ }
+}
