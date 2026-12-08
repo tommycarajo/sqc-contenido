@@ -93,5 +93,17 @@
    "Caso 8"
   ]
  ],
- "musica_nivel": 0.06
+ "musica_nivel": 0.06,
+ "portada": {
+  "img": "imagenes/sarmiento1845.jpg",
+  "titulo": [
+   "¿SARMIENTO",
+   "NUNCA *FALTÓ*",
+   "A LA ESCUELA?"
+  ],
+  "foco": [
+   0.5,
+   0.25
+  ]
+ }
 }

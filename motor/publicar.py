@@ -26,8 +26,12 @@ def publicar_reel(carpeta, cfg):
     video = os.path.join(carpeta, cfg["video"]); size = os.path.getsize(video)
     repo = os.environ.get("GITHUB_REPOSITORY", "tommycarajo/sqc-contenido")
     vurl = f"https://raw.githubusercontent.com/{repo}/main/{carpeta}/{cfg['video']}"
-    c = call("POST", f"{API}/{IG}/media", {"media_type": "REELS", "video_url": vurl, "caption": texto,
-             "share_to_feed": "true", "thumb_offset": str(cfg.get("thumb_offset_ms", 0))})
+    datos = {"media_type": "REELS", "video_url": vurl, "caption": texto,
+             "share_to_feed": "true", "thumb_offset": str(cfg.get("thumb_offset_ms", 0))}
+    if cfg.get("portada"):  # carátula propia para el feed
+        datos["cover_url"] = f"https://raw.githubusercontent.com/{repo}/main/{carpeta}/{cfg['portada']}"
+        datos.pop("thumb_offset")
+    c = call("POST", f"{API}/{IG}/media", datos)
     cid = c["id"]; print("contenedor", cid, "desde", vurl)
     for _ in range(60):
         st = call("GET", f"{API}/{cid}", {"fields": "status_code,status"})
