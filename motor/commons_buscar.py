@@ -14,7 +14,7 @@ def get(u, raw=False):
     return None
 PD = re.compile(r"(public domain|^PD|CC0|dominio p)", re.I)
 def info(params):
-    base = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1280,
+    base = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": int(os.environ.get("ANCHO") or 1280),
             "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ImageDescription"}
     d = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(base, **params)))
     return list((d or {}).get("query", {}).get("pages", {}).values())

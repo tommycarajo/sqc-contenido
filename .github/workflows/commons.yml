@@ -11,6 +11,9 @@ on:
       destino:
         description: "Carpeta de destino (ej. casos/002-che/imagenes/candidatas)"
         required: true
+      ancho:
+        description: "Ancho de descarga en px (por defecto 1280)"
+        default: "1280"
 permissions:
   contents: write
 concurrency: commons
@@ -24,6 +27,7 @@ jobs:
           BUSQUEDAS: ${{ github.event.inputs.busquedas }}
           ARCHIVOS: ${{ github.event.inputs.archivos }}
           DESTINO: ${{ github.event.inputs.destino }}
+          ANCHO: ${{ github.event.inputs.ancho }}
         run: python3 motor/commons_buscar.py
       - name: Guardar
         run: |
