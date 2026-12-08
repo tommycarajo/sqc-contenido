@@ -36,4 +36,5 @@ Producción de un caso: `motor/build_board.py` (tablero) → `motor/render.py` (
 - El material del chequeo (marca/chequeo/, borrador del FAL) queda archivado y no se publica.
 - Lunes vuelven a ser días de contenido normal. Formatos: Reels para relatos; carruseles para datos para guardar.
 - Comentarios (Martín, 2/12/2026): responder TODO, siempre con respeto y sin generar más polémica. Política completa en comentarios/politica.md. Flujo: workflow "Comentarios de Instagram" (modo leer → comentarios/pendientes.json; escribir comentarios/respuestas.json; modo responder). Solo se ocultan spam, estafas y discurso de odio.
+- Aprobación (Martín, 7/12/2026): las piezas del calendario ya aprobado se producen y publican sin que Martín las revise antes. Se le manda el link (y el video/texto para TikTok) una vez publicadas. Cualquier tema nuevo o cambio de tema sí se consulta.
 - Rutina de Martín: viernes 18:00 aprueba el lote de la semana siguiente; 2 historias con sticker por semana a mano; lunes lee el reporte; una vez por mes baja música de Pixabay.
