@@ -83,5 +83,16 @@
    "Caso 2"
   ]
  ],
- "musica_nivel": 0.06
+ "musica_nivel": 0.06,
+ "portada": {
+  "img": "imagenes/mapuche.jpg",
+  "titulo": [
+   "¿DE DÓNDE",
+   "VIENE EL *CHE*?"
+  ],
+  "foco": [
+   0.5,
+   0.35
+  ]
+ }
 }

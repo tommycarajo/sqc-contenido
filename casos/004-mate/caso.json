@@ -82,5 +82,17 @@
    "Caso 4"
   ]
  ],
- "musica_nivel": 0.06
+ "musica_nivel": 0.06,
+ "portada": {
+  "img": "imagenes/mate1860.jpg",
+  "titulo": [
+   "¿EL MATE",
+   "ESTUVO",
+   "*PROHIBIDO*?"
+  ],
+  "foco": [
+   0.5,
+   0.35
+  ]
+ }
 }

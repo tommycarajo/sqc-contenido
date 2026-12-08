@@ -1,0 +1,15 @@
+{
+ "numero": 1,
+ "portada": {
+  "img": "imagenes/locos.jpg",
+  "titulo": [
+   "¿LA PRIMERA",
+   "*RADIO* DEL MUNDO",
+   "FUE ARGENTINA?"
+  ],
+  "foco": [
+   0.5,
+   0.35
+  ]
+ }
+}
