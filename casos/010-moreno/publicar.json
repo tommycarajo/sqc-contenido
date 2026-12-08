@@ -1,0 +1,18 @@
+{
+  "formato": "CAROUSEL",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-10T12:30:00-03:00",
+  "aprobado": true,
+  "publicado": false,
+  "imagenes": [
+    "salida/carrusel_1.jpg",
+    "salida/carrusel_2.jpg",
+    "salida/carrusel_3.jpg",
+    "salida/carrusel_4.jpg",
+    "salida/carrusel_5.jpg",
+    "salida/carrusel_6.jpg",
+    "salida/carrusel_7.jpg",
+    "salida/carrusel_8.jpg"
+  ],
+  "aprobado_por": "Martín, 7/12 (calendario aprobado sin revisión)"
+}
