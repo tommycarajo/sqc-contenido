@@ -1,0 +1,34 @@
+[
+  {
+    "busqueda": "archivo",
+    "titulo": "File:Ciudad de la Trinidad en el Puerto de Santa María de los Buenos Aires.jpg",
+    "licencia": "CC0",
+    "ancho": 1600,
+    "alto": 850,
+    "autor": "Unknown authorUnknown author",
+    "fecha": "1782-01-01",
+    "descripcion": "Plano de 1782 de la Ciudad de la Trinidad en el Puerto de Santa María de los Buenos Aires, actualmente Ciudad Autonoma de Buenos Aires",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ciudad_de_la_Trinidad_en_el_Puerto_de_Santa_Mar%C3%ADa_de_los_Buenos_Aires.jpg",
+    "dominio_publico": true,
+    "mime": "image/jpeg",
+    "bytes": 515287,
+    "url_original": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Ciudad_de_la_Trinidad_en_el_Puerto_de_Santa_Mar%C3%ADa_de_los_Buenos_Aires.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "archivo_local": "Ciudad_de_la_Trinidad_en_el_Puerto_de_Santa_Mar_a_de_los_Buenos_Aires.jpg"
+  },
+  {
+    "busqueda": "archivo",
+    "titulo": "File:Plano topografico ciudad buenos aires 1895.jpg",
+    "licencia": "Public domain",
+    "ancho": 11488,
+    "alto": 11075,
+    "autor": "Department of Public Works of the Municipality of Buenos Aires - Printed by the Museum of La Plata, Buenos Aires Provinc",
+    "fecha": "1895",
+    "descripcion": "Topographical plan of the City of Buenos Aires.",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Plano_topografico_ciudad_buenos_aires_1895.jpg",
+    "dominio_publico": true,
+    "mime": "image/jpeg",
+    "bytes": 31552493,
+    "url_original": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Plano_topografico_ciudad_buenos_aires_1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "archivo_local": "Plano_topografico_ciudad_buenos_aires_1895.jpg"
+  }
+]
