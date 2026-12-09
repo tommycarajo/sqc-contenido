@@ -1,11 +1,14 @@
 {
- "formato": "REELS",
- "texto": "texto.txt",
- "fecha_hora": "2026-12-08T22:00:00-03:00",
- "aprobado": true,
- "publicado": false,
- "video": "salida/reel.mp4",
- "thumb_offset_ms": 1200,
- "aprobado_por": "Martín, 7/12/2026 21:25",
- "portada": "salida/portada.jpg"
+  "formato": "REELS",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-08T22:00:00-03:00",
+  "aprobado": true,
+  "publicado": true,
+  "video": "salida/reel.mp4",
+  "thumb_offset_ms": 1200,
+  "aprobado_por": "Martín, 7/12/2026 21:25",
+  "portada": "salida/portada.jpg",
+  "media_id": "17953737150357131",
+  "permalink": "https://www.instagram.com/reel/DgtWexlN_tu/",
+  "publicado_en": "2026-12-09T01:01:26.736639+00:00"
 }
