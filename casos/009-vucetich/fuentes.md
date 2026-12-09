@@ -20,3 +20,4 @@ Links: https://www.nlm.nih.gov/exhibition/visibleproofs/galleries/cases/vucetich
 | File:Juan Vucetich.jpg | Public domain | José María Cao Luaces | Editado en 1971 | https://commons.wikimedia.org/wiki/File:Juan_Vucetich.jpg |
 | File:Photo of Juan Vucetich.jpg | Public domain | Unknown authorUnknown author | before 25 January 1925date QS:P,+1925-01 | https://commons.wikimedia.org/wiki/File:Photo_of_Juan_Vucetich.jpg |
 | File:Huella pulgar derecho Fca Rojas.jpg | Public domain | Unknown authorUnknown author | 1892 | https://commons.wikimedia.org/wiki/File:Huella_pulgar_derecho_Fca_Rojas.jpg |
+| File:Sir Francis Galton, circa 1890.jpg (versión animada) | Public domain | Graham's Art Studios | c. 1890 | https://commons.wikimedia.org/wiki/File:Sir_Francis_Galton,_circa_1890.jpg |
