@@ -1,0 +1,81 @@
+"""Personajes de recorte (títeres planos) por partes, con pivotes para animar."""
+import math
+from PIL import Image, ImageDraw
+TINTA=(30,26,22)
+CW,CH=420,720
+MX,MY=160,60
+def _canvas(): return Image.new('RGBA',(CW,CH),(0,0,0,0))
+def personaje(piel=(232,196,160),pelo=(40,30,24),saco=(40,48,72),ribete=None,pantalon=(220,214,196),
+              sombrero=None,barba=None,canas=False,patillas=True,pelo_largo=False,charreteras=False,corbata=(250,248,240)):
+    o=dict(outline=TINTA,width=5)
+    P={}
+    # piernas
+    pi=_canvas(); d=ImageDraw.Draw(pi)
+    for x in (150,215):
+        d.rectangle((x,470,x+55,640),fill=pantalon,**o); d.rounded_rectangle((x-6,630,x+66,690),12,fill=(25,22,20),**o)
+    P['piernas']=(pi,(210,470))
+    # torso
+    to=_canvas(); d=ImageDraw.Draw(to)
+    d.polygon([(130,255),(290,255),(305,520),(255,540),(210,500),(165,540),(115,520)],fill=saco,outline=TINTA,width=5)
+    if ribete: d.line([(210,262),(210,500)],fill=ribete,width=6)
+    for y in range(300,480,45): d.ellipse((222,y,236,y+14),fill=(210,170,60) if ribete else (20,20,20))
+    d.polygon([(178,250),(242,250),(210,320)],fill=corbata,outline=TINTA,width=4)
+    if charreteras:
+        for x in (118,262): d.rounded_rectangle((x,245,x+40,268),8,fill=(214,176,64),outline=TINTA,width=3)
+    P['torso']=(to,(210,260))
+    # brazos (pivote en hombro)
+    for lado,x in (('bi',140),('bd',280)):
+        b=_canvas(); d=ImageDraw.Draw(b)
+        d.rounded_rectangle((x-24,262,x+24,450),20,fill=saco,outline=TINTA,width=5)
+        if ribete: d.rectangle((x-24,420,x+24,440),fill=ribete)
+        d.ellipse((x-22,440,x+22,484),fill=piel,outline=TINTA,width=4)
+        P[lado]=(b,(x,272))
+    # cabeza (pivote en cuello)
+    c=_canvas(); d=ImageDraw.Draw(c)
+    d.rectangle((192,200,228,262),fill=piel,outline=TINTA,width=4)
+    pel=(170,170,165) if canas else pelo
+    if pelo_largo: d.rounded_rectangle((140,90,280,250),40,fill=pel)
+    d.ellipse((148,84,272,232),fill=piel,outline=TINTA,width=5)
+    d.chord((144,72,276,180),180,360,fill=pel,outline=TINTA,width=4)
+    d.polygon([(150,128),(195,100),(270,124),(272,140),(150,142)],fill=pel)
+    if patillas:
+        for x in (150,256): d.rectangle((x,135,x+14,190),fill=pel)
+    if barba: d.chord((156,150,264,236),0,180,fill=barba if barba!=True else pel,outline=TINTA,width=4)
+    d.ellipse((182,150,196,166),fill=TINTA); d.ellipse((224,150,238,166),fill=TINTA)
+    d.line((185,140,200,137),fill=TINTA,width=4); d.line((220,137,235,140),fill=TINTA,width=4)
+    d.line((198,200,222,200),fill=TINTA,width=4)
+    d.polygon([(210,160),(204,188),(216,188)],fill=tuple(max(0,v-30) for v in piel))
+    if sombrero=='bicornio':
+        d.chord((110,58,310,158),180,360,fill=(28,28,34),outline=TINTA,width=5)
+        d.rectangle((110,106,310,116),fill=(214,176,64))
+        d.ellipse((240,70,262,92),fill=(190,40,40),outline=TINTA,width=3)
+    P['cabeza']=(c,(210,240))
+    Q={}
+    for k,(im,(px,py)) in P.items():
+        n=Image.new('RGBA',(CW+2*MX,CH+MY),(0,0,0,0)); n.paste(im,(MX,MY),im); Q[k]=(n,(px+MX,py+MY))
+    return Q
+def _rot(im,piv,ang):
+    if not ang: return im
+    return im.rotate(ang,center=piv,resample=Image.BICUBIC)
+def dibuja(dst,P,x,y,esc=1.0,ang=None,rot=0,parpadeo=False,flip=False):
+    """x,y = pies en el destino. ang: dict de rotaciones por parte (grados, antihorario)."""
+    ang=ang or {}
+    lienzo=Image.new('RGBA',(CW+2*MX,CH+MY),(0,0,0,0))
+    for k in ('bi','piernas','torso','cabeza','bd'):
+        im,piv=P[k]; part=_rot(im,piv,ang.get(k,0)); lienzo.alpha_composite(part)
+    if parpadeo:
+        # tapar ojos con una línea (aprox. según rotación de cabeza 0)
+        d=ImageDraw.Draw(lienzo); 
+        if not ang.get('cabeza'):
+            pass
+    if flip: lienzo=lienzo.transpose(Image.FLIP_LEFT_RIGHT)
+    if rot:  # acostado/girado: x = centro, y = base
+        lienzo=lienzo.rotate(rot,resample=Image.BICUBIC,expand=True); lienzo=lienzo.crop(lienzo.getbbox())
+        if esc!=1: lienzo=lienzo.resize((int(lienzo.width*esc),int(lienzo.height*esc)),Image.BICUBIC)
+        dst.paste(lienzo,(int(x-lienzo.width/2),int(y-lienzo.height)),lienzo); return
+    if esc!=1: lienzo=lienzo.resize((int(lienzo.width*esc),int(lienzo.height*esc)),Image.BICUBIC)
+    dst.paste(lienzo,(int(x-lienzo.width/2),int(y-lienzo.height)),lienzo)
+MORENO=personaje(piel=(236,204,172),pelo=(34,26,22),saco=(30,36,58),patillas=True)
+MANUEL=personaje(piel=(230,196,160),pelo=(70,46,30),saco=(86,62,40),patillas=False)
+CAPITAN=personaje(piel=(214,170,130),pelo=(120,90,60),saco=(22,34,70),ribete=(214,176,64),pantalon=(235,232,220),sombrero='bicornio',barba=(110,80,55),patillas=False)
+SAAVEDRA=personaje(piel=(226,188,150),saco=(36,52,96),ribete=(190,40,40),canas=True,charreteras=True,pantalon=(235,232,220))

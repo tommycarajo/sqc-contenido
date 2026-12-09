@@ -1,5 +1,5 @@
 {
-  "formato": "CAROUSEL",
+  "formato": "REELS",
   "texto": "texto.txt",
   "fecha_hora": "2026-12-10T12:30:00-03:00",
   "aprobado": true,
@@ -14,5 +14,9 @@
     "salida/carrusel_7.jpg",
     "salida/carrusel_8.jpg"
   ],
-  "aprobado_por": "Martín, 7/12 (calendario aprobado sin revisión)"
+  "aprobado_por": "Martín, 7/12 (calendario aprobado sin revisión)",
+  "formato_anterior": "CAROUSEL",
+  "video": "animado/moreno_animado.mp4",
+  "portada": "salida/portada.jpg",
+  "nota": "Martín 9/12: rehacer como Reel animado con personajes"
 }
