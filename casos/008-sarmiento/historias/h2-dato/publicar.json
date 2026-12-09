@@ -1,1 +1,10 @@
-{"formato": "STORIES", "imagen": "historia.jpg", "fecha_hora": "2026-12-08T22:30:00-03:00", "aprobado": true, "publicado": false}
+{
+  "formato": "STORIES",
+  "imagen": "historia.jpg",
+  "fecha_hora": "2026-12-08T22:30:00-03:00",
+  "aprobado": true,
+  "publicado": true,
+  "media_id": "17956959201301763",
+  "permalink": null,
+  "publicado_en": "2026-12-09T01:31:17.174732+00:00"
+}
