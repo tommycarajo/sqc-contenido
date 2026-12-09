@@ -1,11 +1,14 @@
 {
- "formato": "REELS",
- "texto": "texto.txt",
- "fecha_hora": "2026-12-09T19:00:00-03:00",
- "aprobado": true,
- "publicado": false,
- "video": "animado/vucetich_animado.mp4",
- "portada": "salida/portada.jpg",
- "aprobado_por": "Martín, 7/12 (calendario aprobado sin revisión)",
- "nota": "Martín 9/12 18:57: publicar la versión animada"
+  "formato": "REELS",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-09T19:00:00-03:00",
+  "aprobado": true,
+  "publicado": true,
+  "video": "animado/vucetich_animado.mp4",
+  "portada": "salida/portada.jpg",
+  "aprobado_por": "Martín, 7/12 (calendario aprobado sin revisión)",
+  "nota": "Martín 9/12 18:57: publicar la versión animada",
+  "media_id": "18650734453025491",
+  "permalink": "https://www.instagram.com/reel/Dgvm9nzxh5o/",
+  "publicado_en": "2026-12-09T22:03:59.782526+00:00"
 }
