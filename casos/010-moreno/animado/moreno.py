@@ -1,5 +1,6 @@
 import sys, math
 sys.path.insert(0,'/home/claude/sqc-contenido/motor')
+import anim_base; anim_base.TEMPO=1.13
 from anim_base import *
 from titeres import MORENO, MANUEL, CAPITAN, SAAVEDRA, dibuja
 from PIL import Image, ImageDraw, ImageOps
@@ -152,7 +153,7 @@ def frame(t):
             sello(img,'SIN CONFIRMAR',(t-ph(6,1)+0.15)/0.8,540,700,-7,120)
             if t>ph(6,2): centro(d,1020,'¿CRIMEN O ERROR?',anton(110*back((t-ph(6,2))/0.4)),TINTA)
         else:
-            cierre(img,d,t-ph(6,3)+0.1,'¿CRIMEN O ERROR?','Te leo en los comentarios')
+            cierre(img,d,t-ph(6,3)+0.6,'¿CRIMEN O ERROR?','Comentá abajo')
     subtitulos(d,t,S,FR)
     return img
 if __name__=='__main__':

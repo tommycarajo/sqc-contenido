@@ -24,6 +24,7 @@ def papel():
     for _ in range(9000):
         x,y=random.randrange(W),random.randrange(H); g=random.randint(-14,8); d.point((x,y),(PAPEL[0]+g,PAPEL[1]+g,PAPEL[2]+g))
     return b.filter(ImageFilter.GaussianBlur(0.6))
+TEMPO=1.0  # >1 acelera la voz (atempo) sin cambiar el tono
 def tiempos(caso_dir,gap=0.35,inicio=0.4):
     """Devuelve S (inicios), D (duraciones), FR (frases con tiempos relativos por línea)."""
     S=[];D=[];FR=[];t=inicio;i=1
@@ -34,9 +35,9 @@ def tiempos(caso_dir,gap=0.35,inicio=0.4):
         for m in re.finditer(r"[^,.:?¿]*[¿]?[^,.:?]*[,.:?]*",txt):
             a,b=m.start(),m.end(); seg=txt[a:b].strip()
             if not seg: continue
-            a2=a+(len(txt[a:b])-len(txt[a:b].lstrip())); fr.append((st[a2],en[b-1],seg))
+            a2=a+(len(txt[a:b])-len(txt[a:b].lstrip())); fr.append((st[a2]/TEMPO,en[b-1]/TEMPO,seg))
         d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{caso_dir}/voz/l{i}.mp3'],capture_output=True,text=True).stdout)
-        S.append(t);D.append(d);FR.append(fr);t+=d+gap;i+=1
+        d=d/TEMPO; S.append(t);D.append(d);FR.append(fr);t+=d+gap;i+=1
     return S,D,FR
 def centro(d,y,txt,f,col,x=W/2):
     w=d.textlength(txt,font=f); d.text((x-w/2,y),txt,font=f,fill=col)
@@ -84,7 +85,7 @@ def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='
     for i in range(int(total*FPS)): frame(i/FPS).save(f'{tmp}/{i:05d}.jpg',quality=88)
     SR=44100; NS=int(total*SR); voice=np.zeros(NS,np.float32)
     for i in range(len(S)):
-        raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{caso_dir}/voz/l{i+1}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+        raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{caso_dir}/voz/l{i+1}.mp3','-filter:a',f'atempo={TEMPO}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
         v=np.frombuffer(raw,np.float32); a=int(S[i]*SR); voice[a:a+len(v)]+=v[:NS-a]
     musica=musica or os.path.join(RAIZ,'musica/opera-of-masks-and-oaths_djovan.mp3')
     raw=subprocess.run(['ffmpeg','-loglevel','error','-i',musica,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
