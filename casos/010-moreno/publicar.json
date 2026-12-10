@@ -3,7 +3,7 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-10T12:30:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "imagenes": [
     "salida/carrusel_1.jpg",
     "salida/carrusel_2.jpg",
@@ -18,5 +18,8 @@
   "formato_anterior": "CAROUSEL",
   "video": "animado/moreno_animado.mp4",
   "portada": "salida/portada.jpg",
-  "nota": "Martín 9/12: rehacer como Reel animado con personajes"
+  "nota": "Martín 9/12: rehacer como Reel animado con personajes",
+  "media_id": "18264011794307820",
+  "permalink": "https://www.instagram.com/reel/Dgxe2B7MTQM/",
+  "publicado_en": "2026-12-10T15:31:33.817363+00:00"
 }
