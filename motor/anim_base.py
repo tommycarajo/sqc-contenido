@@ -24,6 +24,8 @@ def papel():
     for _ in range(9000):
         x,y=random.randrange(W),random.randrange(H); g=random.randint(-14,8); d.point((x,y),(PAPEL[0]+g,PAPEL[1]+g,PAPEL[2]+g))
     return b.filter(ImageFilter.GaussianBlur(0.6))
+NUMS={'mil','novecientos','ochocientos','setecientos','seiscientos','quinientos','cuatrocientos','trescientos','doscientos','cien','ciento','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa','y'}
+REEMPLAZOS=[]  # [(texto, reemplazo)] solo para subtítulos, p.ej. ('mil ochocientos noventa','1890')
 TEMPO=1.0  # >1 acelera la voz (atempo) sin cambiar el tono
 def tiempos(caso_dir,gap=0.35,inicio=0.4):
     """Devuelve S (inicios), D (duraciones), FR (frases con tiempos relativos por línea)."""
@@ -35,7 +37,17 @@ def tiempos(caso_dir,gap=0.35,inicio=0.4):
         for m in re.finditer(r"[^,.:?¿]*[¿]?[^,.:?]*[,.:?]*",txt):
             a,b=m.start(),m.end(); seg=txt[a:b].strip()
             if not seg: continue
-            a2=a+(len(txt[a:b])-len(txt[a:b].lstrip())); fr.append((st[a2]/TEMPO,en[b-1]/TEMPO,seg))
+            a2=a+(len(txt[a:b])-len(txt[a:b].lstrip()))
+            if len(seg)<=46: fr.append((st[a2]/TEMPO,en[b-1]/TEMPO,seg)); continue
+            # frase larga: partir en tramos de ~38 caracteres por palabras, con sus tiempos
+            pos=a2; chunk_start=a2; words=[(m2.start()+a2,m2.end()+a2) for m2 in re.finditer(r'\S+',txt[a2:b])]
+            cur=[]
+            for (ws,we) in words:
+                cur.append((ws,we))
+                idx=words.index((ws,we)); nxt=txt[words[idx+1][0]:words[idx+1][1]].lower().strip(',.') if idx+1<len(words) else ''
+                cur_w=txt[ws:we].lower().strip(',.')
+                if (len(txt[cur[0][0]:we])>=34 and nxt not in NUMS and cur_w not in ('mil','y','de','a','la','el','en','un','once') and not (txt[ws:we][:1].isupper() and idx+1<len(words) and txt[words[idx+1][0]:words[idx+1][0]+1].isupper())) or (ws,we)==words[-1]:
+                    cs,ce=cur[0][0],cur[-1][1]; fr.append((st[cs]/TEMPO,en[ce-1]/TEMPO,txt[cs:ce])); cur=[]
         d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{caso_dir}/voz/l{i}.mp3'],capture_output=True,text=True).stdout)
         d=d/TEMPO; S.append(t);D.append(d);FR.append(fr);t+=d+gap;i+=1
     return S,D,FR
@@ -66,6 +78,7 @@ def subtitulos(d,t,S,FR,y0=1560):
     for i in range(len(S)):
         for (a,b,txt) in FR[i]:
             if S[i]+a<=t<S[i]+b+0.15:
+                for x_,y_ in REEMPLAZOS: txt=txt.replace(x_,y_)
                 f=mono(40); lines=[]; cur=''
                 for w_ in txt.split():
                     if d.textlength(cur+' '+w_,font=f)>900: lines.append(cur); cur=w_
