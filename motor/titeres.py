@@ -6,7 +6,7 @@ CW,CH=420,720
 MX,MY=160,60
 def _canvas(): return Image.new('RGBA',(CW,CH),(0,0,0,0))
 def personaje(piel=(232,196,160),pelo=(40,30,24),saco=(40,48,72),ribete=None,pantalon=(220,214,196),
-              sombrero=None,barba=None,canas=False,patillas=True,pelo_largo=False,charreteras=False,corbata=(250,248,240)):
+              sombrero=None,barba=None,canas=False,patillas=True,pelo_largo=False,charreteras=False,corbata=(250,248,240),sonrisa=False,mono=False,camisa=None,peinado=False):
     o=dict(outline=TINTA,width=5)
     P={}
     # piernas
@@ -19,7 +19,11 @@ def personaje(piel=(232,196,160),pelo=(40,30,24),saco=(40,48,72),ribete=None,pan
     d.polygon([(130,255),(290,255),(305,520),(255,540),(210,500),(165,540),(115,520)],fill=saco,outline=TINTA,width=5)
     if ribete: d.line([(210,262),(210,500)],fill=ribete,width=6)
     for y in range(300,480,45): d.ellipse((222,y,236,y+14),fill=(210,170,60) if ribete else (20,20,20))
-    d.polygon([(178,250),(242,250),(210,320)],fill=corbata,outline=TINTA,width=4)
+    if camisa: d.polygon([(165,255),(255,255),(210,420)],fill=camisa,outline=TINTA,width=4)
+    if mono:
+        d.polygon([(180,262),(210,276),(180,290)],fill=corbata,outline=TINTA,width=3); d.polygon([(240,262),(210,276),(240,290)],fill=corbata,outline=TINTA,width=3)
+        d.ellipse((202,268,218,284),fill=corbata)
+    else: d.polygon([(178,250),(242,250),(210,320)],fill=corbata,outline=TINTA,width=4)
     if charreteras:
         for x in (118,262): d.rounded_rectangle((x,245,x+40,268),8,fill=(214,176,64),outline=TINTA,width=3)
     P['torso']=(to,(210,260))
@@ -43,8 +47,15 @@ def personaje(piel=(232,196,160),pelo=(40,30,24),saco=(40,48,72),ribete=None,pan
     if barba: d.chord((156,150,264,236),0,180,fill=barba if barba!=True else pel,outline=TINTA,width=4)
     d.ellipse((182,150,196,166),fill=TINTA); d.ellipse((224,150,238,166),fill=TINTA)
     d.line((185,140,200,137),fill=TINTA,width=4); d.line((220,137,235,140),fill=TINTA,width=4)
-    d.line((198,200,222,200),fill=TINTA,width=4)
+    if sonrisa: d.arc((190,180,230,212),15,165,fill=TINTA,width=5)
+    else: d.line((198,200,222,200),fill=TINTA,width=4)
+    if peinado:
+        for k in range(3): d.arc((160+k*12,86,280-k*4,170),200,330,fill=(90,90,100),width=2)
     d.polygon([(210,160),(204,188),(216,188)],fill=tuple(max(0,v-30) for v in piel))
+    if sombrero=='fedora':
+        d.polygon([(118,112),(302,112),(290,98),(130,98)],fill=(60,56,58),outline=TINTA)
+        d.rounded_rectangle((150,40,270,104),22,fill=(60,56,58),outline=TINTA,width=5)
+        d.rectangle((150,84,270,98),fill=(25,22,20))
     if sombrero=='bicornio':
         d.chord((110,58,310,158),180,360,fill=(28,28,34),outline=TINTA,width=5)
         d.rectangle((110,106,310,116),fill=(214,176,64))
@@ -79,3 +90,17 @@ MORENO=personaje(piel=(236,204,172),pelo=(34,26,22),saco=(30,36,58),patillas=Tru
 MANUEL=personaje(piel=(230,196,160),pelo=(70,46,30),saco=(86,62,40),patillas=False)
 CAPITAN=personaje(piel=(214,170,130),pelo=(120,90,60),saco=(22,34,70),ribete=(214,176,64),pantalon=(235,232,220),sombrero='bicornio',barba=(110,80,55),patillas=False)
 SAAVEDRA=personaje(piel=(226,188,150),saco=(36,52,96),ribete=(190,40,40),canas=True,charreteras=True,pantalon=(235,232,220))
+
+GARDEL=personaje(piel=(236,206,176),pelo=(18,16,16),saco=(24,24,28),camisa=(250,250,248),mono=True,corbata=(18,18,20),sonrisa=True,patillas=False,peinado=True,pantalon=(30,30,34))
+DECARO=personaje(piel=(232,198,164),pelo=(40,32,28),saco=(46,44,56),camisa=(248,246,240),mono=True,corbata=(120,30,40),patillas=False,pantalon=(46,44,56))
+MOLAR=personaje(piel=(230,194,160),pelo=(60,44,34),saco=(112,108,100),corbata=(150,40,40),sombrero='fedora',sonrisa=True,patillas=False,pantalon=(90,86,80))
+CONSUL=personaje(piel=(222,186,150),pelo=(80,70,60),saco=(30,40,60),corbata=(90,120,170),barba=(80,70,60),patillas=False)
+def violin(w=150):
+    v=Image.new('RGBA',(w,int(w*2.6)),(0,0,0,0)); d=ImageDraw.Draw(v); h=v.height
+    d.rectangle((w*0.44,0,w*0.56,h*0.42),fill=(40,26,18),outline=TINTA,width=3)
+    d.ellipse((w*0.08,h*0.36,w*0.92,h*0.66),fill=(160,80,30),outline=TINTA,width=4)
+    d.ellipse((w*0.0,h*0.58,w*1.0,h*0.98),fill=(160,80,30),outline=TINTA,width=4)
+    d.rectangle((w*0.35,h*0.5,w*0.65,h*0.56),fill=(160,80,30))
+    for x in (0.3,0.7): d.arc((w*(x-0.08),h*0.55,w*(x+0.08),h*0.7),270,90,fill=TINTA,width=3)
+    d.line((w*0.5,h*0.05,w*0.5,h*0.9),fill=(230,220,190),width=2)
+    return v
