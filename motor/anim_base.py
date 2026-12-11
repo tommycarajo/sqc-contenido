@@ -93,7 +93,7 @@ def cierre(img,d,tt,pregunta='¿LO SABÍAS?',linea='Fuentes en la descripción')
     if k>0: s=int(520*k); lg=LOGO.resize((s,int(s*LOGO.height/LOGO.width))); img.paste(lg,((W-lg.width)//2,520),lg)
     if tt>0.3: centro(d,1120,pregunta,anton(110*back((tt-0.3)/0.4)),TINTA)
     if tt>0.8: centro(d,1290,linea[:int((tt-0.8)*32)+1],tipo(46),TINTA)
-def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='fr'):
+def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='fr',bips=()):
     import shutil; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
     for i in range(int(total*FPS)): frame(i/FPS).save(f'{tmp}/{i:05d}.jpg',quality=88)
     SR=44100; NS=int(total*SR); voice=np.zeros(NS,np.float32)
@@ -109,6 +109,10 @@ def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='
     for at in golpes:
         n=int(0.35*SR); xx=np.arange(n)/SR; s=(0.9*np.sin(2*np.pi*70*xx)*np.exp(-xx/0.07)+0.5*rng.standard_normal(n)*np.exp(-xx/0.02)).astype(np.float32)
         a=int(at*SR); sfx[a:a+n]+=s[:max(0,NS-a)]
+    for (at,dur) in bips:  # censura: tono de 1 kHz
+        n=int(dur*SR); a=int(at*SR); xx=np.arange(n)/SR; env_=np.minimum(1,np.minimum(xx,dur-xx)/0.01)
+        sfx[a:a+n]+=(0.5*np.sin(2*np.pi*1000*xx)*env_).astype(np.float32)[:max(0,NS-a)]
+        m[a:a+n]*=0.2
     mix=voice+0.5*sfx+m*duck; mix=mix/max(1,np.abs(mix).max()*1.05)
     (mix*32767).astype(np.int16).tofile(f'{tmp}/mix.raw')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(FPS),'-i',f'{tmp}/%05d.jpg','-f','s16le','-ar',str(SR),'-ac','1','-i',f'{tmp}/mix.raw',
