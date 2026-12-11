@@ -56,6 +56,14 @@ def personaje(piel=(232,196,160),pelo=(40,30,24),saco=(40,48,72),ribete=None,pan
         d.polygon([(118,112),(302,112),(290,98),(130,98)],fill=(60,56,58),outline=TINTA)
         d.rounded_rectangle((150,40,270,104),22,fill=(60,56,58),outline=TINTA,width=5)
         d.rectangle((150,84,270,98),fill=(25,22,20))
+    if sombrero=='gorra':
+        d.chord((146,62,274,150),180,360,fill=(70,70,90),outline=TINTA,width=5)
+        d.polygon([(250,106),(300,112),(250,118)],fill=(50,50,60),outline=TINTA)
+    if sombrero=='kepi':
+        d.rounded_rectangle((158,46,262,110),10,fill=(60,80,60),outline=TINTA,width=5); d.polygon([(150,104),(222,104),(200,122),(150,118)],fill=(25,22,20))
+        d.rectangle((158,96,262,104),fill=(190,40,40))
+    if sombrero=='bombin':
+        d.chord((150,40,270,130),180,360,fill=(30,30,30),outline=TINTA,width=5); d.rounded_rectangle((132,98,288,112),6,fill=(30,30,30),outline=TINTA,width=4)
     if sombrero=='bicornio':
         d.chord((110,58,310,158),180,360,fill=(28,28,34),outline=TINTA,width=5)
         d.rectangle((110,106,310,116),fill=(214,176,64))
@@ -104,3 +112,25 @@ def violin(w=150):
     for x in (0.3,0.7): d.arc((w*(x-0.08),h*0.55,w*(x+0.08),h*0.7),270,90,fill=TINTA,width=3)
     d.line((w*0.5,h*0.05,w*0.5,h*0.9),fill=(230,220,190),width=2)
     return v
+
+MARINERO=personaje(piel=(220,180,140),pelo=(60,40,30),saco=(150,40,40),corbata=(240,230,210),sombrero='gorra',barba=(60,40,30),patillas=False,pantalon=(200,190,160))
+INMIGRANTE=personaje(piel=(232,198,164),pelo=(90,60,40),saco=(110,90,70),corbata=(240,235,220),sombrero='gorra',patillas=False,pantalon=(80,70,60),sonrisa=True)
+BELGA1=personaje(piel=(236,206,176),pelo=(150,110,60),saco=(40,50,70),sombrero='bombin',patillas=True,sonrisa=True,pantalon=(60,60,70))
+BELGA2=personaje(piel=(230,196,160),pelo=(60,40,30),saco=(90,60,50),sombrero='bombin',barba=(60,40,30),patillas=False,pantalon=(70,60,50))
+SOLDADO=personaje(piel=(226,188,150),pelo=(40,30,24),saco=(70,90,66),ribete=(214,176,64),sombrero='kepi',patillas=False,pantalon=(60,76,56))
+def paloma(w=160,ala=0.0,mira=1):
+    """Paloma plana. ala: 0 plegada .. 1 abierta. mira: 1 derecha, -1 izquierda."""
+    im=Image.new('RGBA',(w*2,w*2),(0,0,0,0)); d=ImageDraw.Draw(im); c=w
+    G=(150,156,168); G2=(110,116,130)
+    d.polygon([(c-w*0.55,c+w*0.05),(c-w*0.95,c-w*0.05),(c-w*0.9,c+w*0.2)],fill=G2,outline=TINTA)   # cola
+    d.ellipse((c-w*0.6,c-w*0.25,c+w*0.35,c+w*0.3),fill=G,outline=TINTA,width=4)                       # cuerpo
+    d.ellipse((c+w*0.05,c-w*0.55,c+w*0.5,c-w*0.1),fill=G2,outline=TINTA,width=4)                      # cabeza
+    d.chord((c+w*0.0,c-w*0.3,c+w*0.35,c+w*0.05),200,360,fill=(90,150,120))                             # cuello tornasol
+    d.ellipse((c+w*0.3,c-w*0.42,c+w*0.38,c-w*0.34),fill=(230,120,40),outline=TINTA,width=2)
+    d.polygon([(c+w*0.48,c-w*0.36),(c+w*0.66,c-w*0.3),(c+w*0.48,c-w*0.25)],fill=(60,50,50))
+    for x in (-0.1,0.1): d.line((c+w*x,c+w*0.28,c+w*x,c+w*0.48),fill=(200,90,90),width=5)
+    ay=c-w*0.1-ala*w*0.7
+    d.polygon([(c-w*0.4,c-w*0.02),(c+w*0.15,c-w*0.05),(c-w*0.1,ay),(c-w*0.55,ay+w*0.1)],fill=G2,outline=TINTA)
+    for k in range(3): d.line((c-w*(0.45-k*0.12),ay+w*0.08,c-w*(0.3-k*0.12),c-w*0.02),fill=(80,80,95),width=2)
+    if mira<0: im=im.transpose(Image.FLIP_LEFT_RIGHT)
+    return im.crop(im.getbbox())
