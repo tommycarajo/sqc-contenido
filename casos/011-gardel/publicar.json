@@ -1,1 +1,13 @@
-{"formato": "REELS", "texto": "texto.txt", "fecha_hora": "2026-12-11T22:00:00-03:00", "aprobado": true, "publicado": false, "video": "animado/gardel_animado.mp4", "portada": "salida/portada.jpg", "aprobado_por": "Martín, calendario aprobado; formato animado pedido 9/12"}
+{
+  "formato": "REELS",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-11T22:00:00-03:00",
+  "aprobado": true,
+  "publicado": true,
+  "video": "animado/gardel_animado.mp4",
+  "portada": "salida/portada.jpg",
+  "aprobado_por": "Martín, calendario aprobado; formato animado pedido 9/12",
+  "media_id": "18217314466367062",
+  "permalink": "https://www.instagram.com/reel/Dg1E1FRAjv8/",
+  "publicado_en": "2026-12-12T01:01:09.708779+00:00"
+}
