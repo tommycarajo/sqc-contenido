@@ -134,3 +134,6 @@ def paloma(w=160,ala=0.0,mira=1):
     for k in range(3): d.line((c-w*(0.45-k*0.12),ay+w*0.08,c-w*(0.3-k*0.12),c-w*0.02),fill=(80,80,95),width=2)
     if mira<0: im=im.transpose(Image.FLIP_LEFT_RIGHT)
     return im.crop(im.getbbox())
+BELGRANO=personaje(piel=(238,210,182),pelo=(150,100,60),saco=(30,44,90),ribete=(190,40,40),charreteras=True,pantalon=(235,232,220),patillas=True)
+RIVADAVIA=personaje(piel=(206,170,140),pelo=(30,24,20),saco=(28,28,32),corbata=(245,243,236),pantalon=(40,38,40),patillas=True)
+PATRICIO=personaje(piel=(220,184,150),pelo=(40,30,24),saco=(30,44,90),ribete=(190,40,40),sombrero='kepi',pantalon=(235,232,220),patillas=False)
