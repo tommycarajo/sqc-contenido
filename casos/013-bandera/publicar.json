@@ -1,0 +1,10 @@
+{
+  "formato": "REELS",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-14T22:00:00-03:00",
+  "aprobado": true,
+  "publicado": false,
+  "video": "animado/bandera_animado.mp4",
+  "portada": "salida/portada.jpg",
+  "aprobado_por": "Martín 8/12 (cambio de enfoque) y formato animado 9/12"
+}
