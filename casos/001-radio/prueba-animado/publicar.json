@@ -4,9 +4,10 @@
   "video": "radio_animado.mp4",
   "portada": "portada.jpg",
   "fecha_hora": "2026-12-12T21:30:00-03:00",
-  "aprobado": true,
+  "aprobado": false,
   "publicado": false,
   "prueba": true,
   "prueba_graduacion": "MANUAL",
-  "aprobado_por": "Martín 12/12 21:34: subir la radio animada como reel de prueba"
+  "aprobado_por": "Martín 12/12 21:34: subir la radio animada como reel de prueba",
+  "nota": "12/12: Instagram rechazó el reel de prueba: la cuenta no alcanza el mínimo de seguidores para crear reels de prueba (error 2207081)."
 }
