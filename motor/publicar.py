@@ -31,6 +31,9 @@ def publicar_reel(carpeta, cfg):
     if cfg.get("portada"):  # carátula propia para el feed
         datos["cover_url"] = f"https://raw.githubusercontent.com/{repo}/main/{carpeta}/{cfg['portada']}"
         datos.pop("thumb_offset")
+    if cfg.get("prueba"):  # reel de prueba: se muestra primero a no seguidores
+        datos["trial_params"] = json.dumps({"graduation_strategy": cfg.get("prueba_graduacion", "MANUAL")})
+        datos.pop("share_to_feed", None)
     c = call("POST", f"{API}/{IG}/media", datos)
     cid = c["id"]; print("contenedor", cid, "desde", vurl)
     for _ in range(60):
