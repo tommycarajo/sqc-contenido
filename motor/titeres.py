@@ -137,3 +137,6 @@ def paloma(w=160,ala=0.0,mira=1):
 BELGRANO=personaje(piel=(238,210,182),pelo=(150,100,60),saco=(30,44,90),ribete=(190,40,40),charreteras=True,pantalon=(235,232,220),patillas=True)
 RIVADAVIA=personaje(piel=(206,170,140),pelo=(30,24,20),saco=(28,28,32),corbata=(245,243,236),pantalon=(40,38,40),patillas=True)
 PATRICIO=personaje(piel=(220,184,150),pelo=(40,30,24),saco=(30,44,90),ribete=(190,40,40),sombrero='kepi',pantalon=(235,232,220),patillas=False)
+DORREGO=personaje(piel=(232,200,168),pelo=(40,30,26),saco=(50,40,36),corbata=(245,243,236),pantalon=(70,60,50),patillas=True)
+LAVALLE=personaje(piel=(236,206,176),pelo=(170,130,80),saco=(30,44,90),ribete=(214,176,64),charreteras=True,pantalon=(235,232,220),patillas=True,barba=(170,130,80))
+DELCARRIL=personaje(piel=(230,200,170),pelo=(60,50,44),saco=(24,24,28),corbata=(245,243,236),pantalon=(30,30,34),patillas=False,canas=False)
