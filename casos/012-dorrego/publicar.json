@@ -3,7 +3,7 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-13T12:30:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "imagenes": [
     "salida/carrusel_1.jpg",
     "salida/carrusel_2.jpg",
@@ -14,5 +14,8 @@
     "salida/carrusel_7.jpg",
     "salida/carrusel_8.jpg"
   ],
-  "aprobado_por": "Martín, calendario aprobado"
+  "aprobado_por": "Martín, calendario aprobado",
+  "media_id": "18117532271234669",
+  "permalink": "https://www.instagram.com/p/Dg5NUpKEVjU/",
+  "publicado_en": "2026-12-13T15:31:10.664840+00:00"
 }
