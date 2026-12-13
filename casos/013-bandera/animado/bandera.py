@@ -37,6 +37,14 @@ def cinta(w=230):
     d.polygon([(w/2,h*0.6),(w*0.15,h*0.8),(w/2,h*0.98),(w*0.85,h*0.8)],fill=(220,190,90),outline=TINTA)
     d.ellipse((w*0.37,h*0.7,w*0.63,h*0.88),fill=(250,250,246),outline=TINTA,width=3); return c
 CINTA=cinta()
+def corona(w=300):
+    c=Image.new('RGBA',(w,int(w*0.8)),(0,0,0,0)); d=ImageDraw.Draw(c); h=c.height
+    d.polygon([(w*0.05,h*0.85),(w*0.05,h*0.3),(w*0.27,h*0.55),(w*0.5,h*0.15),(w*0.73,h*0.55),(w*0.95,h*0.3),(w*0.95,h*0.85)],fill=(222,180,60),outline=TINTA)
+    d.rectangle((w*0.05,h*0.78,w*0.95,h*0.95),fill=(200,160,50),outline=TINTA,width=4)
+    for x in (0.05,0.5,0.95): d.ellipse((w*x-14,h*(0.3 if x!=0.5 else 0.15)-14-10,w*x+14,h*(0.3 if x!=0.5 else 0.15)+14-10),fill=(190,40,40),outline=TINTA,width=3)
+    for x in (0.25,0.5,0.75): d.ellipse((w*x-12,h*0.82,w*x+12,h*0.92),fill=(60,120,190))
+    return c
+CORONA=corona()
 def escarapela(d,x,y,r=40):
     d.ellipse((x-r,y-r,x+r,y+r),fill=CEL,outline=TINTA,width=3); d.ellipse((x-r*0.62,y-r*0.62,x+r*0.62,y+r*0.62),fill=BL); d.ellipse((x-r*0.3,y-r*0.3,x+r*0.3,y+r*0.3),fill=CEL)
 def burbuja(d,x,y,txt,f):
@@ -47,11 +55,16 @@ def frame(t):
     img=BASE.copy(); d=ImageDraw.Draw(img)
     if t<S[1]-0.15:
         d.text((80,170),'CASO N.º 013',font=mono(44),fill=ROJO)
-        bandera(img,d,250,640,560,t,ease((t-0.2)/1.4))
-        dibuja(img,BELGRANO,lerp(-200,180,ease(t/0.8)),1420,0.75,{'bd':100})
-        for i,(tx,col,sz) in enumerate([('¿BELGRANO ELIGIÓ',TINTA,104),('LOS COLORES?',CEL,150)]):
-            kk=back((t-pt(0,'¿Belgrano')-i*0.3)/0.45)
-            if kk>0: centro(d,250+i*140+(1-kk)*40,tx,anton(sz),col)
+        t0=pt(0,'si te') if any(x.startswith('si te') for a,b,x in FR[0]) else S[0]+1.0
+        lineas=[('SI TE DIJERA QUE',TINTA,80),('LA BANDERA ARGENTINA',CEL,92),('ESTÁ RELACIONADA CON',TINTA,80),('UN REY DE ESPAÑA...',ROJO,104)]
+        for k_,(tx,col,sz) in enumerate(lineas):
+            kk=back((t-t0-k_*0.55)/0.4)
+            if kk>0: centro(d,260+k_*120+(1-kk)*30,tx,anton(sz),col)
+        bandera(img,d,170,820,420,t,ease((t-t0-0.6)/1.0),asta=300)
+        kc=back((t-t0-1.6)/0.5)
+        if kc>0: pega(img,CORONA,780,950,kc,8*math.sin(t*2))
+        tm=pt(0,'¿me') if any(x.startswith('¿me') for a,b,x in FR[0]) else S[1]-1.2
+        if t>tm: centro(d,1250,'¿ME CREERÍAS?',anton(140*back((t-tm)/0.4)),TINTA)
     elif t<S[2]-0.15:
         tt=t-S[1]
         if t<pt(1,'Pero'):
