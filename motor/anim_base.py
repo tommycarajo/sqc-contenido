@@ -24,7 +24,7 @@ def papel():
     for _ in range(9000):
         x,y=random.randrange(W),random.randrange(H); g=random.randint(-14,8); d.point((x,y),(PAPEL[0]+g,PAPEL[1]+g,PAPEL[2]+g))
     return b.filter(ImageFilter.GaussianBlur(0.6))
-NUMS={'mil','novecientos','ochocientos','setecientos','seiscientos','quinientos','cuatrocientos','trescientos','doscientos','cien','ciento','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa','y'}
+NUMS={'trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve','mil','novecientos','ochocientos','setecientos','seiscientos','quinientos','cuatrocientos','trescientos','doscientos','cien','ciento','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa','y'}
 REEMPLAZOS=[]  # [(texto, reemplazo)] solo para subtítulos, p.ej. ('mil ochocientos noventa','1890')
 TEMPO=1.0  # >1 acelera la voz (atempo) sin cambiar el tono
 def tiempos(caso_dir,gap=0.35,inicio=0.4):

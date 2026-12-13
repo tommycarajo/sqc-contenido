@@ -1,0 +1,12 @@
+{
+  "formato": "REELS",
+  "texto": "texto.txt",
+  "video": "radio_animado.mp4",
+  "portada": "portada.jpg",
+  "fecha_hora": "2026-12-12T21:30:00-03:00",
+  "aprobado": true,
+  "publicado": false,
+  "prueba": true,
+  "prueba_graduacion": "MANUAL",
+  "aprobado_por": "Martín 12/12 21:34: subir la radio animada como reel de prueba"
+}
