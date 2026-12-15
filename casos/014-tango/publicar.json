@@ -1,0 +1,10 @@
+{
+  "formato": "REELS",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-15T19:00:00-03:00",
+  "aprobado": true,
+  "publicado": false,
+  "video": "animado/tango_animado.mp4",
+  "portada": "salida/portada.jpg",
+  "aprobado_por": "Tema del calendario aprobado; pasa de carrusel a Reel animado por bajo rendimiento de carruseles (Martín 13/12)"
+}
