@@ -7,7 +7,7 @@ from titeres import DORREGO, LAVALLE, DELCARRIL, PATRICIO, dibuja
 from PIL import Image, ImageDraw, ImageOps
 CASO='/home/claude/sqc-contenido/casos/012-dorrego'
 C=CASO+'/imagenes/candidatas/'
-S,D,FR=tiempos(CASO); TOTAL=S[-1]+D[-1]+1.6
+S,D,FR=tiempos(CASO); CTA,CTD=cta(CASO); T_CTA=S[-1]+D[-1]+0.25; TOTAL=T_CTA+CTD+1.3
 def pt(i,pre):
     for a,b,x in FR[i]:
         if x.lower().startswith(pre.lower()): return S[i]+a
@@ -106,4 +106,4 @@ if __name__=='__main__':
         for i,f in enumerate(FR): print(i,[(round(a,1),x) for a,b,x in f])
         sys.exit()
     golpes=[pt(1,'es fusilado')+0.27]
-    render(frame,TOTAL,CASO,S,'dorrego_animado.mp4',golpes)
+    render(frame,TOTAL,CASO,S,'dorrego_animado.mp4',golpes,extra=[(CTA,T_CTA)])
