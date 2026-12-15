@@ -140,3 +140,22 @@ PATRICIO=personaje(piel=(220,184,150),pelo=(40,30,24),saco=(30,44,90),ribete=(19
 DORREGO=personaje(piel=(232,200,168),pelo=(40,30,26),saco=(50,40,36),corbata=(245,243,236),pantalon=(70,60,50),patillas=True)
 LAVALLE=personaje(piel=(236,206,176),pelo=(170,130,80),saco=(30,44,90),ribete=(214,176,64),charreteras=True,pantalon=(235,232,220),patillas=True,barba=(170,130,80))
 DELCARRIL=personaje(piel=(230,200,170),pelo=(60,50,44),saco=(24,24,28),corbata=(245,243,236),pantalon=(30,30,34),patillas=False,canas=False)
+TAMBORERO=personaje(piel=(110,72,48),pelo=(20,16,14),saco=(240,236,226),corbata=(190,40,40),pantalon=(60,50,44),patillas=False,sonrisa=True)
+BANDONEONISTA=personaje(piel=(232,198,164),pelo=(30,26,22),saco=(28,28,32),camisa=(248,246,240),mono=True,corbata=(18,18,20),pantalon=(28,28,32),patillas=False,peinado=True)
+MATOS=personaje(piel=(236,206,176),pelo=(40,32,28),saco=(70,66,90),corbata=(150,40,60),pantalon=(60,58,70),patillas=False,sonrisa=True,peinado=True)
+def bandoneon(w=200,abre=0.5):
+    b=Image.new('RGBA',(int(w*(1.2+abre)),int(w*0.75)),(0,0,0,0)); d=ImageDraw.Draw(b); h=b.height; W_=b.width
+    d.rounded_rectangle((0,0,w*0.35,h-1),10,fill=(30,30,30),outline=TINTA,width=4); d.rounded_rectangle((W_-w*0.35,0,W_-1,h-1),10,fill=(30,30,30),outline=TINTA,width=4)
+    x0,x1=w*0.35,W_-w*0.35; n=8
+    for k in range(n):
+        xa=x0+(x1-x0)*k/n; xb=x0+(x1-x0)*(k+1)/n
+        d.polygon([(xa,h*0.1),(xb,h*0.1),(xb,h*0.9),(xa,h*0.9)],fill=(150,30,30) if k%2 else (230,220,200),outline=TINTA)
+    for xx in (w*0.08,W_-w*0.27):
+        for r in range(3):
+            for c in range(2): d.ellipse((xx+c*w*0.1,h*0.2+r*h*0.22,xx+c*w*0.1+w*0.06,h*0.2+r*h*0.22+w*0.06),fill=(230,220,190))
+    return b
+def tambor(w=170):
+    t=Image.new('RGBA',(w,int(w*1.5)),(0,0,0,0)); d=ImageDraw.Draw(t); h=t.height
+    d.polygon([(w*0.1,h*0.1),(w*0.9,h*0.1),(w*0.75,h*0.98),(w*0.25,h*0.98)],fill=(150,90,40),outline=TINTA)
+    for k in range(5): d.line((w*(0.1+k*0.2),h*0.1,w*(0.25+k*0.125),h*0.98),fill=(90,50,20),width=3)
+    d.ellipse((w*0.1,h*0.04,w*0.9,h*0.16),fill=(236,220,190),outline=TINTA,width=4); return t
