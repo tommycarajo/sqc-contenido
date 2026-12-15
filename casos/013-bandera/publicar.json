@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-14T22:00:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/bandera_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Martín 8/12 (cambio de enfoque) y formato animado 9/12"
+  "aprobado_por": "Martín 8/12 (cambio de enfoque) y formato animado 9/12",
+  "media_id": "17981695611153118",
+  "permalink": "https://www.instagram.com/reel/Dg8zXC0Bd6j/",
+  "publicado_en": "2026-12-15T01:01:43.466883+00:00"
 }
