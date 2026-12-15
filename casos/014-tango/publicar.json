@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-15T19:00:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/tango_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Tema del calendario aprobado; pasa de carrusel a Reel animado por bajo rendimiento de carruseles (Martín 13/12)"
+  "aprobado_por": "Tema del calendario aprobado; pasa de carrusel a Reel animado por bajo rendimiento de carruseles (Martín 13/12)",
+  "media_id": "17909708907672899",
+  "permalink": "https://www.instagram.com/reel/Dg_DgAwh7SO/",
+  "publicado_en": "2026-12-15T22:01:01.476492+00:00"
 }
