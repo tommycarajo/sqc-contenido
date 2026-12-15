@@ -6,7 +6,7 @@ from anim_base import *
 from titeres import personaje, dibuja
 from PIL import Image, ImageDraw
 CASO='/home/claude/sqc-contenido/casos/015-colectivo'
-S,D,FR=tiempos(CASO); TOTAL=S[-1]+D[-1]+1.6
+S,D,FR=tiempos(CASO); CTA,CTD=cta(CASO); T_CTA=S[-1]+D[-1]+0.25; TOTAL=T_CTA+CTD+1.3
 def pt(i,pre):
     for a,b,x in FR[i]:
         if x.lower().startswith(pre.lower()): return S[i]+a
@@ -100,4 +100,4 @@ if __name__=='__main__':
         for i,f in enumerate(FR): print(i,[(round(a,1),x) for a,b,x in f])
         sys.exit()
     golpes=[pt(2,'sin permiso')+0.27,S[5]-0.1+0.27]
-    render(frame,TOTAL,CASO,S,'colectivo_animado.mp4',golpes)
+    render(frame,TOTAL,CASO,S,'colectivo_animado.mp4',golpes,extra=[(CTA,T_CTA)])

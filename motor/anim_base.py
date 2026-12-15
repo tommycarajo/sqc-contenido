@@ -88,18 +88,29 @@ def subtitulos(d,t,S,FR,y0=1560):
                     w=d.textlength(l,font=f); x=(W-w)/2
                     d.rectangle((x-14,y+j*56-6,x+w+14,y+j*56+50),fill=(20,18,16)); d.text((x,y+j*56),l,font=f,fill=(250,246,236))
                 return
-def cierre(img,d,tt,pregunta='¿LO SABÍAS?',linea='Fuentes en la descripción'):
+def cierre(img,d,tt,pregunta='¿LO SABÍAS?',linea='Fuentes en la descripción',seguir=True):
     k=back(tt/0.5)
-    if k>0: s=int(520*k); lg=LOGO.resize((s,int(s*LOGO.height/LOGO.width))); img.paste(lg,((W-lg.width)//2,520),lg)
-    if tt>0.3: centro(d,1120,pregunta,anton(110*back((tt-0.3)/0.4)),TINTA)
-    if tt>0.8: centro(d,1290,linea[:int((tt-0.8)*32)+1],tipo(46),TINTA)
-def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='fr',bips=()):
+    if k>0: s=int(440*k); lg=LOGO.resize((s,int(s*LOGO.height/LOGO.width))); img.paste(lg,((W-lg.width)//2,380),lg)
+    if tt>0.3: centro(d,900,pregunta,anton(105*back((tt-0.3)/0.4)),TINTA)
+    if seguir and tt>0.7:
+        e=back((tt-0.7)/0.4); bw,bh=int(760*e),int(150*e)
+        if bw>10:
+            d.rounded_rectangle((W//2-bw//2,1075,W//2+bw//2,1075+bh),18,fill=ROJO)
+            if e>0.8: centro(d,1087,'SEGUINOS',anton(84),'white')
+        if tt>1.1: centro(d,1258,'@segunquiencuente',tipo(52),TINTA)
+        if tt>1.3: centro(d,1328,'para más casos como este',tipo(42),TINTA)
+    if tt>1.6 or (not seguir and tt>0.8):
+        t0=1.6 if seguir else 0.8; centro(d,1430 if seguir else 1290,linea[:int((tt-t0)*32)+1],tipo(38 if seguir else 46),TINTA)
+def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='fr',bips=(),extra=()):
     import shutil; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
     for i in range(int(total*FPS)): frame(i/FPS).save(f'{tmp}/{i:05d}.jpg',quality=88)
     SR=44100; NS=int(total*SR); voice=np.zeros(NS,np.float32)
     for i in range(len(S)):
         raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{caso_dir}/voz/l{i+1}.mp3','-filter:a',f'atempo={TEMPO}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
         v=np.frombuffer(raw,np.float32); a=int(S[i]*SR); voice[a:a+len(v)]+=v[:NS-a]
+    for (mp3,at) in extra:  # audios sueltos (p. ej. el pedido de seguir)
+        raw=subprocess.run(['ffmpeg','-loglevel','error','-i',mp3,'-filter:a',f'atempo={TEMPO}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+        v=np.frombuffer(raw,np.float32); a=int(at*SR); voice[a:a+len(v)]+=v[:max(0,NS-a)]
     musica=musica or os.path.join(RAIZ,'musica/opera-of-masks-and-oaths_djovan.mp3')
     raw=subprocess.run(['ffmpeg','-loglevel','error','-i',musica,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     m=np.frombuffer(raw,np.float32); m=np.tile(m,int(np.ceil(NS/len(m))))[:NS]; m=m/(np.sqrt(np.mean(m**2))+1e-9)*nivel
@@ -117,3 +128,11 @@ def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='
     (mix*32767).astype(np.int16).tofile(f'{tmp}/mix.raw')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(FPS),'-i',f'{tmp}/%05d.jpg','-f','s16le','-ar',str(SR),'-ac','1','-i',f'{tmp}/mix.raw',
                     '-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',salida],check=True)
+
+def cta(caso_dir):
+    """Ruta y duración del 'Seguinos para más casos como este' con la misma voz del caso."""
+    import json
+    voz=json.load(open(os.path.join(caso_dir,'voz','voz.json')))['voz'].lower()
+    mp3=os.path.join(RAIZ,'casos',f'_cta-{voz}','voz','l1.mp3')
+    dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',mp3],capture_output=True,text=True).stdout)/TEMPO
+    return mp3,dur
