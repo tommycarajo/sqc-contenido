@@ -101,9 +101,34 @@ def cierre(img,d,tt,pregunta='¿LO SABÍAS?',linea='Fuentes en la descripción',
         if tt>1.3: centro(d,1328,'para más casos como este',tipo(42),TINTA)
     if tt>1.6 or (not seguir and tt>0.8):
         t0=1.6 if seguir else 0.8; centro(d,1430 if seguir else 1290,linea[:int((tt-t0)*32)+1],tipo(38 if seguir else 46),TINTA)
-def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='fr',bips=(),extra=()):
+POP_DUR=3.2
+def pop_seguir(img,tt):
+    """Cartelito tipo YouTube abajo a la izquierda: entra, el botón pasa a SIGUIENDO y se va. tt = segundos desde que aparece."""
+    if tt<0 or tt>POP_DUR: return
+    ent=back(min(1,tt/0.35)); sal=max(0,(tt-(POP_DUR-0.35))/0.35)
+    x0=int(-700+(700+40)*ent-(740)*sal*sal); y0=1355; w,h=660,112
+    card=Image.new('RGBA',(w+30,h+30),(0,0,0,0)); cd=ImageDraw.Draw(card)
+    cd.rounded_rectangle((12,16,w+12,h+16),24,fill=(0,0,0,70))
+    cd.rounded_rectangle((4,4,w+4,h+4),24,fill=(250,246,236),outline=TINTA,width=3)
+    lg=LOGO.resize((86,int(86*LOGO.height/LOGO.width))); card.paste(lg,(18,4+(h-lg.height)//2),lg)
+    cd.text((116,22),'Según Quién Cuente',font=anton(34),fill=TINTA)
+    cd.text((116,66),'@segunquiencuente',font=tipo(26),fill=TINTA)
+    hecho=tt>1.25; pr=1-0.08*max(0,1-abs(tt-1.2)/0.12)  # pulsado
+    bw,bh=int(220*pr),int(64*pr); bx,by=w-110-14,4+h//2
+    cd.rounded_rectangle((bx-bw//2+4,by-bh//2,bx+bw//2+4,by+bh//2),14,fill=(120,114,104) if hecho else ROJO)
+    if hecho:
+        cd.line((bx-88,by+2,bx-78,by+12,bx-60,by-10),fill='white',width=6)
+        f=anton(30); tw=cd.textlength('SIGUIENDO',font=f); cd.text((bx-50,by-21),'SIGUIENDO',font=f,fill='white')
+    else:
+        f=anton(34); tw=cd.textlength('SEGUINOS',font=f); cd.text((bx-tw/2+4,by-24),'SEGUINOS',font=f,fill='white')
+    img.paste(card,(x0,y0),card)
+def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='fr',bips=(),extra=(),seguir_cada=20):
     import shutil; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
-    for i in range(int(total*FPS)): frame(i/FPS).save(f'{tmp}/{i:05d}.jpg',quality=88)
+    pops=[k*seguir_cada for k in range(1,99) if seguir_cada and k*seguir_cada+POP_DUR<S[-1]-0.3]
+    for i in range(int(total*FPS)):
+        t=i/FPS; im=frame(t)
+        for p0 in pops: pop_seguir(im,t-p0)
+        im.save(f'{tmp}/{i:05d}.jpg',quality=88)
     SR=44100; NS=int(total*SR); voice=np.zeros(NS,np.float32)
     for i in range(len(S)):
         raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{caso_dir}/voz/l{i+1}.mp3','-filter:a',f'atempo={TEMPO}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
@@ -120,6 +145,10 @@ def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='
     for at in golpes:
         n=int(0.35*SR); xx=np.arange(n)/SR; s=(0.9*np.sin(2*np.pi*70*xx)*np.exp(-xx/0.07)+0.5*rng.standard_normal(n)*np.exp(-xx/0.02)).astype(np.float32)
         a=int(at*SR); sfx[a:a+n]+=s[:max(0,NS-a)]
+    for p0 in pops:  # 'pop' al entrar y 'clic' al seguir
+        n=int(0.14*SR); xx=np.arange(n)/SR; fr_=500+900*xx/0.14
+        s_=(0.45*np.sin(2*np.pi*np.cumsum(fr_)/SR)*np.exp(-xx/0.05)).astype(np.float32); a=int(p0*SR); sfx[a:a+n]+=s_[:max(0,NS-a)]
+        n=int(0.03*SR); s_=(0.5*rng.standard_normal(n)*np.exp(-np.arange(n)/SR/0.006)).astype(np.float32); a=int((p0+1.2)*SR); sfx[a:a+n]+=s_[:max(0,NS-a)]
     for (at,dur) in bips:  # censura: tono de 1 kHz
         n=int(dur*SR); a=int(at*SR); xx=np.arange(n)/SR; env_=np.minimum(1,np.minimum(xx,dur-xx)/0.01)
         sfx[a:a+n]+=(0.5*np.sin(2*np.pi*1000*xx)*env_).astype(np.float32)[:max(0,NS-a)]
