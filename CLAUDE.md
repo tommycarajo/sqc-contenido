@@ -7,6 +7,8 @@ Antes de producir o publicar cualquier pieza:
 
 Reglas que no se negocian:
 
+- TODAS LAS VERSIONES (Martín, 16/12/2026, tras el error del tango): si un tema tiene más de una versión entre historiadores o especialistas, la pieza las cuenta TODAS, cada una atribuida ("según X… / según Y…"), con el mismo peso y sin elegir ganadora. Solo si hay una única versión se publica esa. Antes de guionar, buscar explícitamente la versión contraria ("origen X discutido", "teoría alternativa"), anotarla en fuentes.md, y si no se encuentra, dejar escrito que se buscó. El tango (014) contó solo la versión afro de Rodríguez Molas y omitió la hispanista de Carlos Vega: eso NO se repite.
+
 - Cada dato con al menos dos fuentes independientes, listadas en `casos/NNN/fuentes.md` y en el texto del posteo.
 - Interpretaciones siempre atribuidas ("según X"). Nunca "falso" a secas.
 - Imágenes: dominio público con licencia verificada en Wikimedia Commons (usar `motor/bajar_commons.py`, que muestra la licencia; anotarla en `fuentes.md`). Nada realista generado de personas reales.
