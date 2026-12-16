@@ -118,3 +118,80 @@ def vineta(img, fuerza=0.35):
     m = (1-fuerza*np.clip(d-0.55, 0, 1)**1.5).astype(np.float32)
     a = np.asarray(img.convert('RGB')).astype(np.float32)*m[..., None]
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+def auto20(c, x, y, col=(28, 28, 32), esc=1.0, flip=False, cartel=None, taxi=False, tiza=None):
+    """Auto de los años 10-20 (tipo Ford T / taxi porteño), perfil. (x,y)=centro de la base."""
+    c.save(); c.translate(x, y); c.scale(-esc if flip else esc, esc)
+    elipse(c, 0, 4, 250, 18, (0, 0, 0), borde=False, alpha=0.3)
+    forma(c, [(-230, -60), (-230, -120), (-150, -130), (-120, -130), (-110, -250), (120, -250), (130, -130), (230, -120), (240, -60)], col)
+    g = cairo.LinearGradient(0, -250, 0, -60); g.add_color_stop_rgba(0, 1, 1, 1, 0.18); g.add_color_stop_rgba(1, 0, 0, 0, 0.25)
+    c.new_path(); c.move_to(-230, -60)
+    for p_ in [(-230, -120), (-150, -130), (-120, -130), (-110, -250), (120, -250), (130, -130), (230, -120), (240, -60)]: c.line_to(*p_)
+    c.close_path(); c.set_source(g); c.fill()
+    rrect(c, -130, -268, 270, 24, 8, osc(col, 0.8), lw=3)                       # techo
+    forma(c, [(-95, -140), (-88, -232), (-5, -232), (-5, -140)], (176, 206, 222), lw=3)
+    forma(c, [(10, -140), (10, -232), (100, -232), (110, -140)], (176, 206, 222), lw=3)
+    rrect(c, 200, -150, 40, 60, 6, (200, 200, 205), lw=2)                         # radiador
+    elipse(c, 236, -140, 14, 14, (255, 240, 190), lw=2)                            # farol
+    rrect(c, -240, -66, 490, 14, 5, osc(col, 0.6), lw=2)                         # estribo
+    if taxi: rrect(c, -30, -300, 60, 32, 6, (240, 200, 40), lw=3)
+    for wx in (-150, 160):
+        elipse(c, wx, -40, 56, 56, (24, 24, 26), lw=3); elipse(c, wx, -40, 40, 40, (210, 200, 170), lw=2)
+        for k in range(10):
+            a = k*math.pi/5; linea(c, [(wx, -40), (wx+math.cos(a)*38, -40+math.sin(a)*38)], (120, 100, 80), 3)
+        elipse(c, wx, -40, 9, 9, (90, 80, 70), borde=False)
+    if cartel:
+        txt, fc, bc = cartel
+        c.select_font_face('Anton'); c.set_font_size(40); xb, yb, tw, th, _, _ = c.text_extents(txt)
+        rrect(c, -tw/2-20, -330, tw+40, 56, 6, bc, lw=3); c.move_to(-tw/2-xb, -288); c.set_source_rgb(*_rgb(fc)); c.show_text(txt)
+    c.restore()
+    if tiza:  # texto escrito con tiza en la carrocería (no se espeja)
+        c.save(); c.select_font_face('Permanent Marker'); c.set_font_size(34*esc); xb, yb, tw, th, _, _ = c.text_extents(tiza)
+        c.move_to(x-tw/2-xb, y-82*esc); c.set_source_rgba(0.96, 0.96, 0.92, 0.95); c.show_text(tiza); c.restore()
+
+def colectivo(c, x, y, esc=1.0, col=(196, 40, 44), flip=False):
+    """Colectivo porteño sobre chasis de camión, con fileteado. (x,y)=centro de la base."""
+    c.save(); c.translate(x, y); c.scale(-esc if flip else esc, esc)
+    elipse(c, 0, 4, 360, 22, (0, 0, 0), borde=False, alpha=0.3)
+    forma(c, [(-340, -60), (-340, -300), ('c', -340, -330, -320, -340, -290, -340), (200, -340), ('c', 240, -340, 250, -320, 250, -290), (250, -200), (300, -190), ('c', 340, -185, 350, -160, 350, -130), (350, -60)], col)
+    g = cairo.LinearGradient(0, -340, 0, -60); g.add_color_stop_rgba(0, 1, 1, 1, 0.2); g.add_color_stop_rgba(0.6, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.25)
+    c.new_path(); c.move_to(-340, -60); c.line_to(-340, -300); c.curve_to(-340, -330, -320, -340, -290, -340); c.line_to(200, -340); c.curve_to(240, -340, 250, -320, 250, -290); c.line_to(250, -200); c.line_to(300, -190); c.curve_to(340, -185, 350, -160, 350, -130); c.line_to(350, -60); c.close_path(); c.set_source(g); c.fill()
+    rrect(c, -340, -150, 690, 34, 4, (240, 200, 60), lw=2)                       # franja
+    for k in range(6): rrect(c, -315+k*88, -310, 70, 110, 8, (176, 206, 222), lw=3)
+    forma(c, [(258, -196), (300, -188), (330, -160), (258, -160)], (176, 206, 222), lw=2)   # parabrisas del capot
+    # fileteado: volutas, hojas y flores
+    for k in range(4):
+        fx = -270+k*170
+        linea(c, [(fx-50, -100), ('c', fx-30, -130, fx+10, -60, fx+40, -95)], (240, 200, 60), 5)
+        linea(c, [(fx+40, -95), ('c', fx+60, -115, fx+70, -80, fx+52, -78)], (240, 200, 60), 4)
+        elipse(c, fx-6, -88, 10, 10, (60, 150, 90), lw=2); elipse(c, fx+30, -110, 7, 7, (250, 250, 250), borde=False)
+    linea(c, [(-330, -334), (240, -334)], (240, 200, 60), 4)
+    rrect(c, -350, -72, 710, 16, 5, osc(col, 0.5), lw=2)
+    elipse(c, 336, -150, 14, 14, (255, 240, 190), lw=2)
+    for wx in (-230, 230):
+        elipse(c, wx, -40, 62, 62, (24, 24, 26), lw=3); elipse(c, wx, -40, 30, 30, (200, 200, 205), lw=2); elipse(c, wx, -40, 10, 10, (90, 90, 95), borde=False)
+    c.restore()
+
+def interior_cafe(c, w=W, h=H, pared=(150, 92, 60), piso=(110, 70, 44)):
+    """Café porteño de los años 20: boiserie, espejos, lámparas, mostrador, mesitas de mármol."""
+    g = cairo.LinearGradient(0, 0, 0, h*0.75); g.add_color_stop_rgb(0, *_rgb(osc(pared, 0.7))); g.add_color_stop_rgb(1, *_rgb(pared))
+    c.rectangle(0, 0, w, h); c.set_source(g); c.fill()
+    for xx in range(-20, w, 270):                                               # espejos con marco
+        rrect(c, xx+30, 420, 210, 520, 18, (190, 150, 90), lw=4); rrect(c, xx+46, 436, 178, 488, 12, (180, 196, 200), lw=2)
+        lg = cairo.LinearGradient(xx+46, 436, xx+224, 924); lg.add_color_stop_rgba(0, 1, 1, 1, 0.35); lg.add_color_stop_rgba(0.5, 1, 1, 1, 0); lg.add_color_stop_rgba(1, 1, 1, 1, 0.15)
+        c.rectangle(xx+46, 436, 178, 488); c.set_source(lg); c.fill()
+    c.rectangle(0, 960, w, 300); c.set_source_rgb(*_rgb(osc(pared, 0.6))); c.fill()   # boiserie
+    for xx in range(20, w, 180): rrect(c, xx, 990, 150, 240, 8, osc(pared, 0.7), lw=3)
+    for xx in (180, 540, 900):                                                   # lámparas
+        linea(c, [(xx, 0), (xx, 220)], (40, 30, 24), 4)
+        rg = cairo.RadialGradient(xx, 270, 0, xx, 270, 320); rg.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.55); rg.add_color_stop_rgba(1, 1, 0.8, 0.4, 0)
+        c.rectangle(0, 0, w, h); c.set_source(rg); c.fill()
+        forma(c, [(xx-60, 270), ('c', xx-50, 210, xx+50, 210, xx+60, 270)], (230, 200, 120)); elipse(c, xx, 272, 22, 12, (255, 244, 200), borde=False)
+    c.rectangle(0, 1250, w, h-1250); c.set_source_rgb(*_rgb(piso)); c.fill()
+    for i in range(0, w, 90):
+        for j in range(1250, h, 90):
+            if (i//90+j//90) % 2: c.rectangle(i, j, 90, 90); c.set_source_rgba(1, 1, 1, 0.07); c.fill()
+    for xx in (190, 890):                                                        # mesitas de mármol
+        elipse(c, xx, 1420, 140, 34, (236, 234, 228), lw=3); rrect(c, xx-12, 1420, 24, 200, 6, (60, 50, 40), lw=2)
+        rrect(c, xx-60, 1612, 120, 16, 6, (60, 50, 40), lw=2)
+        rrect(c, xx-30, 1370, 40, 46, 8, (250, 250, 250), lw=2); elipse(c, xx-10, 1372, 18, 6, (110, 70, 40), borde=False)

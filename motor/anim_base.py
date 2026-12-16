@@ -51,11 +51,11 @@ def tiempos(caso_dir,gap=0.35,inicio=0.4):
         d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{caso_dir}/voz/l{i}.mp3'],capture_output=True,text=True).stdout)
         d=d/TEMPO; S.append(t);D.append(d);FR.append(fr);t+=d+gap;i+=1
     return S,D,FR
-def centro(d,y,txt,f,col,x=W/2):
-    w=d.textlength(txt,font=f); d.text((x-w/2,y),txt,font=f,fill=col)
-def escribe(d,y,txt,f,col,t0,t,cps=32,x=W/2):
+def centro(d,y,txt,f,col,x=W/2,borde=0,col_borde=(30,26,22)):
+    w=d.textlength(txt,font=f); d.text((x-w/2,y),txt,font=f,fill=col,stroke_width=borde,stroke_fill=col_borde)
+def escribe(d,y,txt,f,col,t0,t,cps=32,x=W/2,borde=0,col_borde=(30,26,22)):
     if t<t0: return
-    centro(d,y,txt[:int((t-t0)*cps)+1],f,col,x)
+    centro(d,y,txt[:int((t-t0)*cps)+1],f,col,x,borde,col_borde)
 def pega(img,el,cx,cy,k=1.0,rot=0,alpha=1.0):
     if k<=0.01 or alpha<=0: return
     e=el
