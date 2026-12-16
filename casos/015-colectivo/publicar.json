@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-16T12:30:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/colectivo_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Tema del calendario aprobado; formato animado"
+  "aprobado_por": "Tema del calendario aprobado; formato animado",
+  "media_id": "17948407503381100",
+  "permalink": "https://www.instagram.com/reel/DhA7q69zmsC/",
+  "publicado_en": "2026-12-16T15:32:01.384305+00:00"
 }
