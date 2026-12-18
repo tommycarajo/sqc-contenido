@@ -1,0 +1,10 @@
+{
+  "formato": "REELS",
+  "texto": "texto.txt",
+  "fecha_hora": "2026-12-19T12:30:00-03:00",
+  "aprobado": true,
+  "publicado": false,
+  "video": "animado/obelisco_animado.mp4",
+  "portada": "salida/portada.jpg",
+  "aprobado_por": "Tema del calendario aprobado; Reel animado v2"
+}
