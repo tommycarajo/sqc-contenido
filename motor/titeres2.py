@@ -52,7 +52,7 @@ def linea(cx, pts, col, lw=4):
 
 def personaje(piel=(236,196,160), pelo=(52,38,30), saco=(48,58,88), pantalon=(70,70,78), camisa=(246,242,232),
               corbata=(150,40,40), zapatos=(40,32,28), peinado='atras', bigote=False, canas=False, entradas=False,
-              sombrero=None, gorra_col=(60,70,60), barba=False, lentes=False, campera=False, sonrisa=False, ojos='normal'):
+              sombrero=None, gorra_col=(60,70,60), barba=False, lentes=False, campera=False, sonrisa=False, ojos='normal', vestido=False, delantal=None, rodete=False):
     P = {}
     cxo = 300  # eje
     # PIERNAS (pivote cadera)
@@ -63,6 +63,18 @@ def personaje(piel=(236,196,160), pelo=(52,38,30), saco=(48,58,88), pantalon=(70
         c.save(); c.rectangle(x+6, 600, 40, 290); c.clip(); forma(c, [(x-34, 600), (x+34, 600), (x+30, 880), (x-30, 880)], osc(pantalon, 0.85), borde=False); c.restore()
         forma(c, [(x-38, 872), (x+30, 872), ('c', x+70, 872, x+76, 918, x+60, 922), (x-38, 922)], zapatos)
         elipse(c, x+22, 884, 12, 5, cla(zapatos, 0.35), borde=False)
+    if vestido:
+        s, c = _surf()
+        for dx in (-40, 40):
+            rrect(c, cxo+dx-16, 800, 32, 80, 10, piel, lw=3)
+            forma(c, [(cxo+dx-30, 872), (cxo+dx+30, 872), ('c', cxo+dx+60, 872, cxo+dx+64, 914, cxo+dx+50, 918), (cxo+dx-30, 918)], zapatos)
+        forma(c, [(cxo-96, 600), (cxo+96, 600), ('c', cxo+130, 700, cxo+150, 780, cxo+160, 830), ('c', cxo+60, 850, cxo-60, 850, cxo-160, 830), ('c', cxo-150, 780, cxo-130, 700, cxo-96, 600)], pantalon)
+        def fal():
+            c.new_path(); c.move_to(cxo-96, 600); c.line_to(cxo+96, 600); c.curve_to(cxo+130, 700, cxo+150, 780, cxo+160, 830)
+            c.curve_to(cxo+60, 850, cxo-60, 850, cxo-160, 830); c.curve_to(cxo-150, 780, cxo-130, 700, cxo-96, 600); c.close_path()
+        sombra_grad(c, fal, cxo+20, cxo+160, pantalon, 0.8, 0.6)
+        if delantal:
+            forma(c, [(cxo-70, 600), (cxo+70, 600), (cxo+90, 810), (cxo-90, 810)], delantal, lw=3)
     P['piernas'] = (a_pil(s), (cxo, 600))
     # TORSO (pivote cintura)
     s, c = _surf()
@@ -76,6 +88,9 @@ def personaje(piel=(236,196,160), pelo=(52,38,30), saco=(48,58,88), pantalon=(70
         linea(c, [(cxo, 372), (cxo, 620)], osc(saco, 0.6), 4)
         for y in (430, 500, 570): linea(c, [(cxo-6, y), (cxo+6, y)], (200, 200, 200), 3)
         forma(c, [(cxo-70, 355), (cxo, 380), (cxo+70, 355), (cxo+60, 395), (cxo, 400), (cxo-60, 395)], osc(saco, 0.9))
+    elif vestido:
+        forma(c, [(cxo-40, 356), ('c', cxo-20, 390, cxo+20, 390, cxo+40, 356)], piel, lw=3)
+        if delantal: forma(c, [(cxo-60, 470), (cxo+60, 470), (cxo+70, 620), (cxo-70, 620)], delantal, lw=3)
     else:
         forma(c, [(cxo-52, 352), (cxo+52, 352), (cxo, 520)], camisa)
         forma(c, [(cxo-12, 362), (cxo+12, 362), (cxo+16, 480), (cxo, 505), (cxo-16, 480)], corbata, lw=3)
@@ -89,7 +104,8 @@ def personaje(piel=(236,196,160), pelo=(52,38,30), saco=(48,58,88), pantalon=(70
         s, c = _surf()
         col = saco if lado == 'bi' else osc(saco, 0.86)
         forma(c, [(x-30, 372), (x+30, 372), ('c', x+34, 470, x+30, 540, x+26, 600), (x-26, 600), ('c', x-30, 540, x-34, 470, x-30, 372)], col)
-        if not campera: rrect(c, x-27, 585, 54, 22, 8, camisa, lw=3)
+        if vestido: pass
+        elif not campera: rrect(c, x-27, 585, 54, 22, 8, camisa, lw=3)
         else: rrect(c, x-28, 580, 56, 26, 8, osc(saco, 0.7), lw=3)
         elipse(c, x, 630, 27, 30, piel, lw=3)
         elipse(c, x-12, 620, 8, 10, cla(piel, 0.3), borde=False, alpha=0.6)
@@ -116,7 +132,8 @@ def personaje(piel=(236,196,160), pelo=(52,38,30), saco=(48,58,88), pantalon=(70
         forma(c, [(cxo-112, 205), ('c', cxo-120, 120, cxo-70, top-26, cxo, top-30), ('c', cxo+76, top-26, cxo+122, 120, cxo+112, 205),
                   ('c', cxo+100, 160, cxo+80, 140, cxo+40, 136), ('c', cxo+10, 130, cxo-40, 128, cxo-80, 150), ('c', cxo-96, 165, cxo-104, 185, cxo-112, 205)], pel)
         linea(c, [(cxo-60, top+2), ('c', cxo-30, top-14, cxo+10, top-14, cxo+40, top-4)], cla(pel, 0.3), 5)
-    elif peinado == 'pelado':
+    if rodete: elipse(c, cxo, 82, 46, 40, pel, lw=3)
+    if peinado == 'pelado':
         for x in (cxo-112, cxo+96): forma(c, [(x, 160), (x+16, 160), (x+16, 230), (x, 230)], pel, borde=False)
     # ojos
     for dx in (-40, 40):
