@@ -122,7 +122,7 @@ def pop_seguir(img,tt):
     else:
         f=anton(34); tw=cd.textlength('SEGUINOS',font=f); cd.text((bx-tw/2+4,by-24),'SEGUINOS',font=f,fill='white')
     img.paste(card,(x0,y0),card)
-def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='fr',bips=(),extra=(),seguir_cada=20):
+def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.16,tmp='fr',bips=(),extra=(),seguir_cada=20):
     import shutil; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
     pops=[k*seguir_cada for k in range(1,99) if seguir_cada and k*seguir_cada+POP_DUR<S[-1]-0.3]
     for i in range(int(total*FPS)):
@@ -138,9 +138,10 @@ def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.075,tmp='
         v=np.frombuffer(raw,np.float32); a=int(at*SR); voice[a:a+len(v)]+=v[:max(0,NS-a)]
     musica=musica or os.path.join(RAIZ,'musica/opera-of-masks-and-oaths_djovan.mp3')
     raw=subprocess.run(['ffmpeg','-loglevel','error','-i',musica,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
-    m=np.frombuffer(raw,np.float32); m=np.tile(m,int(np.ceil(NS/len(m))))[:NS]; m=m/(np.sqrt(np.mean(m**2))+1e-9)*nivel
+    m=np.frombuffer(raw,np.float32); m=np.tile(m,int(np.ceil(NS/len(m))))[:NS]; vr=voice[np.abs(voice)>0.01]; vref=float(np.sqrt(np.mean(vr**2))) if len(vr) else 0.05
+    m=m/(np.sqrt(np.mean(m**2))+1e-9)*vref*nivel  # música ~16 dB por debajo de la voz
     x=np.arange(NS)/SR; m=m*np.minimum(1,x)*np.minimum(1,(total-x)/2)
-    env=np.convolve(np.abs(voice),np.ones(SR//10)/(SR//10),mode='same'); duck=1-0.7*np.clip(env/(np.percentile(env[env>0],60)+1e-9),0,1)
+    env=np.convolve(np.abs(voice),np.ones(SR//10)/(SR//10),mode='same'); duck=1-0.75*np.clip(env/(np.percentile(env[env>0],60)+1e-9),0,1)
     sfx=np.zeros(NS,np.float32); rng=np.random.default_rng(1)
     for at in golpes:
         n=int(0.35*SR); xx=np.arange(n)/SR; s=(0.9*np.sin(2*np.pi*70*xx)*np.exp(-xx/0.07)+0.5*rng.standard_normal(n)*np.exp(-xx/0.02)).astype(np.float32)
