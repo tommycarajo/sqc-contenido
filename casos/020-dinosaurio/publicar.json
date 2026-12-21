@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-21T19:00:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/dino_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Tema del calendario aprobado; Reel animado v2"
+  "aprobado_por": "Tema del calendario aprobado; Reel animado v2",
+  "media_id": "18000779628028491",
+  "permalink": "https://www.instagram.com/reel/DhOgO6RBEGW/",
+  "publicado_en": "2026-12-21T22:01:38.601865+00:00"
 }
