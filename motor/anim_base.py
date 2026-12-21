@@ -154,7 +154,8 @@ def render(frame,total,caso_dir,S,salida,golpes=(),musica=None,nivel=0.16,tmp='f
         n=int(dur*SR); a=int(at*SR); xx=np.arange(n)/SR; env_=np.minimum(1,np.minimum(xx,dur-xx)/0.01)
         sfx[a:a+n]+=(0.5*np.sin(2*np.pi*1000*xx)*env_).astype(np.float32)[:max(0,NS-a)]
         m[a:a+n]*=0.2
-    mix=voice+0.5*sfx+m*duck; mix=mix/max(1,np.abs(mix).max()*1.05)
+    mix=voice+0.5*sfx+m*duck; mix=mix*(0.11/vref)  # voz siempre al mismo nivel (~-19 dB)
+    mix=np.tanh(mix*1.2)/1.2 if np.abs(mix).max()>0.95 else mix  # limitador suave
     (mix*32767).astype(np.int16).tofile(f'{tmp}/mix.raw')
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(FPS),'-i',f'{tmp}/%05d.jpg','-f','s16le','-ar',str(SR),'-ac','1','-i',f'{tmp}/mix.raw',
                     '-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',salida],check=True)
