@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-23T22:00:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/vitel_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Tema del calendario aprobado; Reel animado v2"
+  "aprobado_por": "Tema del calendario aprobado; Reel animado v2",
+  "media_id": "18108364472383870",
+  "permalink": "https://www.instagram.com/reel/DhT-i_8Btwk/",
+  "publicado_en": "2026-12-24T01:02:01.600217+00:00"
 }
