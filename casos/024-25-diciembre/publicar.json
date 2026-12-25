@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-25T12:30:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/d25_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Tema del calendario aprobado (pasa de carrusel a Reel animado v2)"
+  "aprobado_por": "Tema del calendario aprobado (pasa de carrusel a Reel animado v2)",
+  "media_id": "18132682762657272",
+  "permalink": "https://www.instagram.com/reel/DhYG8TZyS8P/",
+  "publicado_en": "2026-12-25T15:32:19.956628+00:00"
 }
