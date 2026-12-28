@@ -27,7 +27,7 @@ def bandera(c, x, y, t=0):
 def fondo_escuela(t=0):
     s, c = E.lienzo(BW, H)
     E.cielo(c, BW, 1150, (100, 160, 220), (240, 230, 205)); E.nubes(c, BW, 360, 5, (255, 255, 255), 0.7, seed=21)
-    E.fachada_colonial(c, 60, 1170, 1060, 560, (238, 232, 216), pisos=2, balcon=False, cartel='ESCUELA N.º 1')
+    E.fachada_colonial(c, 60, 1170, 1060, 560, (238, 232, 216), pisos=2, balcon=False, cartel=('ESCUELA N.º 1', (40, 60, 110)))
     E.calle(c, BW, 1160, vereda=(200, 190, 175), asfalto=(190, 180, 165))
     return s, c
 def esc_bg(t):
