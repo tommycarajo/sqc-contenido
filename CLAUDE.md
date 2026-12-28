@@ -9,6 +9,8 @@ Reglas que no se negocian:
 
 - TODAS LAS VERSIONES (Martín, 16/12/2026, tras el error del tango): si un tema tiene más de una versión entre historiadores o especialistas, la pieza las cuenta TODAS, cada una atribuida ("según X… / según Y…"), con el mismo peso y sin elegir ganadora. Solo si hay una única versión se publica esa. Antes de guionar, buscar explícitamente la versión contraria ("origen X discutido", "teoría alternativa"), anotarla en fuentes.md, y si no se encuentra, dejar escrito que se buscó. El tango (014) contó solo la versión afro de Rodríguez Molas y omitió la hispanista de Carlos Vega: eso NO se repite.
 
+- SIEMPRE ARGENTINA (Martín, 27/12/2026, tras el Reel de los Inocentes que contaba solo Herodes y la Edad Media): cada pieza cuenta curiosidades y distintas versiones de un mismo tema que tenga que ver con Argentina y su cultura. Un tema universal (fechas, costumbres, comidas) entra SOLO por su costado argentino, que tiene que ser el centro de la pieza; lo universal va en una línea como contexto. Antes de guionar, preguntarse: ¿qué tiene que ver esto con Argentina? Si la respuesta es una sola frase al final, el enfoque está mal.
+
 - Texto del posteo: máximo 2.200 caracteres (límite de Instagram; 021 falló por 2.429). Medir antes de commitear.
 - Cada dato con al menos dos fuentes independientes, listadas en `casos/NNN/fuentes.md` y en el texto del posteo.
 - Interpretaciones siempre atribuidas ("según X"). Nunca "falso" a secas.
