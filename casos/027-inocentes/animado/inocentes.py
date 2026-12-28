@@ -1,6 +1,6 @@
 import sys, math, random
 sys.path.insert(0, '/home/claude/sqc-contenido/motor'); sys.path.insert(0, '/home/claude/reel/radio')
-import anim_base; anim_base.TEMPO = 1.25
+import anim_base; anim_base.TEMPO = 1.3
 anim_base.REEMPLAZOS = [('Caso veintisiete', 'Caso 27'), ('veintiocho de diciembre', '28 de diciembre'), ('mil novecientos veintinueve', '1929'), ('dos mil seis', '2006')]
 from anim_base import *
 import escenarios as E, titeres2 as T
@@ -78,7 +78,7 @@ D1 = diario('ÚLTIMA HORA', 'Buenos Aires, 28 de diciembre', 'ARDE LA|CASA ROSAD
 D2 = diario('CRÓNICA', '28 de diciembre de 2022', '¡SE VUELVE|A JUGAR LA FINAL!', 'Argentina - Francia', foto=False)
 D3 = diario('LA RED 21', 'Montevideo, 28/12/2006', 'BOTNIA SE|RELOCALIZA', 'Acuerdo secreto con Chávez', foto=False)
 def pon(img, im, x, y, esc, ang):
-    im2 = im.resize((int(im.width*esc), int(im.height*esc))).rotate(ang, expand=True, resample=Image.BICUBIC)
+    esc = max(esc, 0.05); im2 = im.resize((int(im.width*esc), int(im.height*esc))).rotate(ang, expand=True, resample=Image.BICUBIC)
     sh = Image.new('RGBA', im2.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 90), (0, 0), im2)
     img.paste(sh, (int(x-im2.width/2+12), int(y-im2.height/2+16)), sh); img.paste(im2, (int(x-im2.width/2), int(y-im2.height/2)), im2)
 GENTE = [T.personaje(saco=c, pantalon=(50, 46, 44), pelo=p, piel=pi, **kw) for c, p, pi, kw in (
@@ -88,7 +88,7 @@ FICHAS = [B.index_card(['Última Hora, 1929', '(según La Gaceta)'], w=820, titl
 
 def frame(t):
     if t < S[1]-0.15:
-        img = base('pla', t, S[1]); fuego = cl((t-pt(0, 'la casa'))/0.6)
+        img = base('pla', t, S[1]); fuego = cl((t-pt(0, '¿y si', 1.9))/0.6)
         llamas(img, t, 220, 900, 760, 380, fuego)
         for i, P in enumerate(GENTE): T.dibuja(img, P, 170+i*250, 1580, 0.4, {'bd': 165 if fuego > 0 else 10, 'bi': -165 if fuego > 0 else -10, 'cabeza': 6*math.sin(t*8+i)})
         d = ImageDraw.Draw(img)
@@ -101,6 +101,7 @@ def frame(t):
     elif t < S[2]-0.15:
         tt = t-S[1]; img = base('pla', tt, S[2]-S[1]); llamas(img, t, 220, 900, 760, 380, 0.8)
         k = back(tt/0.7); pon(img, D1, 540, 1050, 0.95*min(k, 1.05), -6+(1-min(k, 1))*200)
+        if tt > 0.9: sello(img, 'RECREACIÓN SQC', (tt-0.9)/0.6, 760, 1420, 8, 56)
         d = ImageDraw.Draw(img); titulo(d, 150, 'LA INOCENTADA', 110, CREMA, back(tt/0.4)); titulo(d, 270, 'MÁS FAMOSA', 110, ORO, back((tt-0.3)/0.4))
     elif t < S[3]-0.15:
         tt = t-S[2]; img = base('cor', tt, S[3]-S[2]); d = ImageDraw.Draw(img)
@@ -114,6 +115,7 @@ def frame(t):
         t2 = pt(3, 'crónica'); t3 = pt(3, 'y en')
         if t > t2: k = back((t-t2)/0.6); pon(img, D2, 370, 820, 0.62*min(k, 1.05), -5)
         if t > t3: k = back((t-t3)/0.6); pon(img, D3, 710, 1180, 0.62*min(k, 1.05), 6)
+        if t > t2+1: sello(img, 'RECREACIONES', (t-t2-1)/0.6, 300, 1440, -6, 52)
     else:
         tt = t-S[4]; fin = pt(4, 'que la')
         if t < fin+0.2:
