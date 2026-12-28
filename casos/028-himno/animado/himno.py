@@ -1,6 +1,6 @@
 import sys, math, random
 sys.path.insert(0, '/home/claude/sqc-contenido/motor'); sys.path.insert(0, '/home/claude/reel/radio')
-import anim_base; anim_base.TEMPO = 1.35
+import anim_base; anim_base.TEMPO = 1.3
 anim_base.REEMPLAZOS = [('Caso veintiocho', 'Caso 28'), ('mil novecientos', '1900')]
 from anim_base import *
 import escenarios as E, titeres2 as T
@@ -93,8 +93,8 @@ def frame(t):
         titulo(d, 150, 'LA LETRA ORIGINAL', 100, CREMA, back(tt/0.4))
         pg = pergamino(t, S[1]); hh = int(pg.height*min(1, ease(tt/2.5)))
         if hh > 10: img.alpha_composite(pg.crop((0, 0, pg.width, hh)), (160, 330))
-        d = ImageDraw.Draw(img); tz = pt(1, 'según')
-        if t > tz: sello(img, '¿20 MINUTOS?', (t-tz)/0.6, 820, 1300, 10, 70)
+        d = ImageDraw.Draw(img); tz = pt(1, 'y hablaba')
+        if t > tz: sello(img, '9 ESTROFAS', (t-tz)/0.6, 820, 1300, 10, 70)
         img = img.convert('RGB')
     elif t < S[3]-0.15:
         tt = t-S[2]; img = base('cor', tt, S[3]-S[2]).convert('RGBA'); d = ImageDraw.Draw(img)
@@ -115,7 +115,8 @@ def frame(t):
         d = ImageDraw.Draw(img)
         for k in range(3):
             ph = (t*0.8+k/3) % 1; x = 760+ph*-260; y = 820-ph*260
-            if ph < 0.9: centro(d, y, '♪', anton(80), (255, 240, 170), x=x, borde=4)
+            if ph < 0.9:
+                d.ellipse((x-22, y+50, x+18, y+80), fill=(255, 240, 170), outline=TINTA, width=4); d.line((x+16, y+64, x+16, y-10), fill=TINTA, width=6); d.line((x+16, y-10, x+44, y+10), fill=TINTA, width=6)
         titulo(d, 150, '¿Y EL ESTRENO?', 110, CREMA, back(tt/0.4))
         tp = pt(4, 'pero')
         if t > tp: sello(img, 'SIN DOCUMENTO', (t-tp)/0.6, 540, 420, -6, 90)
