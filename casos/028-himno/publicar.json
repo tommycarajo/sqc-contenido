@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-29T22:00:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/himno_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Tema del calendario aprobado"
+  "aprobado_por": "Tema del calendario aprobado",
+  "media_id": "18008956539037083",
+  "permalink": "https://www.instagram.com/reel/DhjbLrcB8yz/",
+  "publicado_en": "2026-12-30T01:01:34.701401+00:00"
 }
