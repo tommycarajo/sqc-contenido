@@ -1,6 +1,6 @@
 import sys, math, random
 sys.path.insert(0, '/home/claude/sqc-contenido/motor'); sys.path.insert(0, '/home/claude/reel/radio')
-import anim_base; anim_base.TEMPO = 1.3
+import anim_base; anim_base.TEMPO = 1.4
 anim_base.REEMPLAZOS = [('Caso treinta', 'Caso 30'), ('dos mil doce', '2012')]
 from anim_base import *
 import escenarios as E, titeres2 as T
@@ -61,7 +61,7 @@ GENTE = [T.personaje(saco=c, pantalon=(50, 46, 44), pelo=p, piel=pi, **kw) for c
     ((60, 70, 90), (40, 30, 24), (230, 190, 160), dict()), ((160, 60, 70), (70, 50, 30), (225, 185, 150), dict(vestido=True, peinado='largo')),
     ((80, 80, 80), (30, 24, 20), (205, 160, 125), dict(lentes=True)), ((120, 130, 70), (60, 40, 28), (215, 170, 135), dict(vestido=True, rodete=True)))]
 BARR = T.personaje(saco=(240, 140, 40), campera=True, pantalon=(40, 60, 90), pelo=(40, 30, 24), sombrero='gorra', gorra_col=(240, 140, 40))
-FICHAS = [B.index_card(['Los contadores: balances', 'cerrados, planillas afuera'], w=860, title='VERSIÓN 1'),
+FICHAS = [B.index_card(['Los contadores tiraban', 'las planillas viejas'], w=860, title='VERSIÓN 1'),
           B.index_card(['Sacarse de encima', 'el año viejo'], w=860, title='VERSIÓN 2'),
           B.index_card(['Nadie sabe bien', 'cómo nació'], w=860, title='VERSIÓN 3')]
 def frame(t):
