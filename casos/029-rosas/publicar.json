@@ -3,8 +3,11 @@
   "texto": "texto.txt",
   "fecha_hora": "2026-12-30T19:00:00-03:00",
   "aprobado": true,
-  "publicado": false,
+  "publicado": true,
   "video": "animado/rosas_animado.mp4",
   "portada": "salida/portada.jpg",
-  "aprobado_por": "Tema del calendario aprobado (pasa de carrusel a Reel animado v2)"
+  "aprobado_por": "Tema del calendario aprobado (pasa de carrusel a Reel animado v2)",
+  "media_id": "18071863901513605",
+  "permalink": "https://www.instagram.com/reel/DhlrbOLBbQ0/",
+  "publicado_en": "2026-12-30T22:01:58.586017+00:00"
 }
