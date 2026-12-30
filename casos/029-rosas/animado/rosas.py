@@ -1,6 +1,6 @@
 import sys, math, random
 sys.path.insert(0, '/home/claude/sqc-contenido/motor'); sys.path.insert(0, '/home/claude/reel/radio')
-import anim_base; anim_base.TEMPO = 1.25
+import anim_base; anim_base.TEMPO = 1.33
 anim_base.REEMPLAZOS = [('Caso veintinueve', 'Caso 29'), ('mil ochocientos cuarenta y cuatro', '1844'), ('mil ochocientos cuarenta y cinco', '1845')]
 from anim_base import *
 import escenarios as E, titeres2 as T
@@ -20,7 +20,13 @@ def velero(c, x, y, k=1.0, col=(70, 50, 40), bandera=None):
     E.linea(c, [(x, y-50*k), (x, y-330*k)], (60, 40, 30), 6)
     E.forma(c, [(x+6*k, y-320*k), (x+140*k, y-110*k), (x+6*k, y-90*k)], (240, 236, 220), lw=3)
     E.forma(c, [(x-6*k, y-300*k), (x-120*k, y-110*k), (x-6*k, y-100*k)], (230, 226, 210), lw=3)
-    if bandera:
+    if bandera == 'uk':
+        bx, by, bw, bh = x, y-370*k, 66*k, 36*k
+        E.rrect(c, bx, by, bw, bh, 0, (0, 36, 125), lw=1)
+        E.linea(c, [(bx, by), (bx+bw, by+bh)], (255, 255, 255), 6*k); E.linea(c, [(bx+bw, by), (bx, by+bh)], (255, 255, 255), 6*k)
+        E.rrect(c, bx+bw/2-6*k, by, 12*k, bh, 0, (255, 255, 255), lw=0); E.rrect(c, bx, by+bh/2-6*k, bw, 12*k, 0, (255, 255, 255), lw=0)
+        E.rrect(c, bx+bw/2-3.5*k, by, 7*k, bh, 0, (200, 16, 46), lw=0); E.rrect(c, bx, by+bh/2-3.5*k, bw, 7*k, 0, (200, 16, 46), lw=0)
+    elif bandera:
         for i, cc in enumerate(bandera): E.rrect(c, x+i*22*k, y-370*k, 22*k, 36*k, 0, cc, lw=1)
 def fondo_rio():
     s, c = E.lienzo(BW, H)
@@ -33,8 +39,8 @@ def fondo_rio():
     for k in range(3):
         y = 1180+k*14; E.linea(c, [(0, y), ('c', 400, y+60, 800, y+60, BW, y)], (60, 55, 50), 6)  # cadenas
     for k in range(6): E.rrect(c, 120+k*170, 1210, 80, 30, 6, (90, 70, 50), lw=2)               # lanchones
-    velero(c, 760, 1080, 0.9, bandera=[(0, 36, 125), (255, 255, 255), (200, 16, 46)])
-    velero(c, 1020, 1030, 0.7, bandera=[(200, 16, 46), (255, 255, 255), (0, 36, 125)])
+    velero(c, 760, 1080, 0.9, bandera='uk')
+    velero(c, 1020, 1030, 0.7, bandera=[(0, 36, 125), (255, 255, 255), (200, 16, 46)])
     return E.a_pil(s).convert('RGB')
 def fondo_calle():
     s, c = E.lienzo(BW, H)
@@ -60,7 +66,7 @@ def sable(img, x, y, ang, esc=1.0):
     E.rrect(c, 20*esc, 56*esc, 134*esc, 32*esc, 10, (40, 30, 26), lw=3)
     im = E.a_pil(s).rotate(ang, expand=True, resample=Image.BICUBIC)
     img.paste(im, (int(x-im.width/2), int(y-im.height/2)), im)
-ROSAS = T.personaje(saco=(30, 40, 70), camisa=(240, 236, 225), pantalon=(30, 30, 40), pelo=(150, 120, 80), piel=(240, 205, 180), patillas=True) if False else T.personaje(saco=(30, 40, 70), pantalon=(30, 30, 40), pelo=(150, 120, 80), piel=(240, 205, 180), ojos='serio')
+ROSAS = T.personaje(saco=(30, 40, 70), camisa=(240, 236, 225), pantalon=(30, 30, 40), pelo=(150, 120, 80), piel=(240, 205, 180), patillas=True) if False else T.personaje(saco=(30, 40, 70), pantalon=(30, 30, 40), pelo=(150, 120, 80), piel=(240, 205, 180), ojos='serio', corbata=(245, 242, 235), camisa=(245, 242, 235))
 def fecha(txt1, txt2, col):
     return B.index_card([txt1, txt2], w=440, title='')
 def frame(t):
@@ -75,10 +81,10 @@ def frame(t):
     elif t < S[2]-0.15:
         tt = t-S[1]; img = base('cor', tt, S[2]-S[1]); d = ImageDraw.Draw(img)
         titulo(d, 150, 'MIRÁ LAS FECHAS', 110, CREMA, back(tt/0.4))
-        c1 = B.index_card(['Testamento', 'de San Martín'], w=480, title='ENERO 1844'); c2 = B.index_card(['Vuelta de', 'Obligado'], w=480, title='NOV. 1845')
-        if tt > 0.3: pega(img, c1, 300, 560, 0.95, -3); B.pin(img, 470, 440)
+        c1 = B.index_card(['Testamento', 'de San Martín'], w=580, title='ENERO 1844'); c2 = B.index_card(['Vuelta de', 'Obligado'], w=580, title='NOV. 1845')
+        if tt > 0.3: pega(img, c1, 330, 560, 0.95, -3); B.pin(img, 560, 440)
         t2 = pt(1, 'obligado')
-        if t > t2: pega(img, c2, 780, 860, 0.95, 3); B.pin(img, 950, 740)
+        if t > t2: pega(img, c2, 750, 860, 0.95, 3); B.pin(img, 980, 740)
         if t > t2+0.5:
             d = ImageDraw.Draw(img); d.line((420, 680, 680, 820), fill=(200, 30, 30), width=8)
         tp = pt(1, 'san martín premió')
@@ -89,14 +95,14 @@ def frame(t):
         d = ImageDraw.Draw(img)
         titulo(d, 150, '¿QUIÉN FUE ROSAS?', 104, CREMA, back(tt/0.4))
         tl = pt(2, 'para sarmiento')
-        if t > tl: escribe(d, 290, 'Según Sarmiento y Mitre:', tipo(48), ORO, tl, t, borde=5); sello(img, 'TIRANO', (t-tl-0.6)/0.6, 540, 470, -6, 120)
+        if t > tl: escribe(d, 310, 'Según Sarmiento y Mitre:', tipo(48), ORO, tl, t, borde=5); sello(img, 'TIRANO', (t-tl-0.6)/0.6, 540, 500, -6, 120)
     elif t < S[4]-0.15:
         tt = t-S[3]; img = base('rio', tt, S[4]-S[3], -1)
         T.dibuja(img, ROSAS, 260, 1560, 0.42, {'bd': 80, 'bi': 10, 'cabeza': -5})
         d = ImageDraw.Draw(img)
         titulo(d, 150, 'LA OTRA MIRADA', 110, CREMA, back(tt/0.4))
-        escribe(d, 290, 'Según los revisionistas:', tipo(48), ORO, S[3]+0.3, t, borde=5)
-        sello(img, 'DEFENSOR DE LA SOBERANÍA', (tt-1.2)/0.6, 540, 470, 5, 76)
+        escribe(d, 310, 'Según los revisionistas:', tipo(48), ORO, S[3]+0.3, t, borde=5)
+        sello(img, 'DEFENSOR DE LA SOBERANÍA', (tt-1.2)/0.6, 540, 500, 5, 76)
     elif t < S[5]-0.15:
         tt = t-S[4]; img = base('cor', tt, S[5]-S[4]); d = ImageDraw.Draw(img)
         titulo(d, 150, 'DATO CURIOSO', 110, ORO, back(tt/0.4))
